@@ -32,6 +32,7 @@ const USE_FIXTURE = process.env.USE_WORKOUT_FIXTURE === 'true';
 const USE_EMPTY_FIXTURE = process.env.USE_EMPTY_WORKOUT_FIXTURE === 'true';
 
 let workoutsPromise: Promise<Workout[]> | undefined;
+let todayPromise: Promise<Workout | null> | undefined;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -142,7 +143,17 @@ export function getAllWorkouts(): Promise<Workout[]> {
   return workoutsPromise;
 }
 
-export async function getTodayWorkout(): Promise<Workout | null> {
+export function getTodayWorkout(): Promise<Workout | null> {
+  todayPromise ??= fetchTodayWorkout();
+  return todayPromise;
+}
+
+/**
+ * Every page's header links "Today" at the current session, so this is read
+ * once per page render during a static build. Memoised like getAllWorkouts so
+ * the build makes one request, not one per route.
+ */
+async function fetchTodayWorkout(): Promise<Workout | null> {
   if (USE_FIXTURE) return (await getAllWorkouts())[0] ?? null;
   const url = `${API_BASE_URL}/api/public/today`;
   const response = await fetch(url, { headers: { Accept: 'application/json' } });
@@ -197,4 +208,71 @@ export function formatSessionLabelDate(date: string): string {
     day: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(`${date}T00:00:00Z`));
+}
+
+/* ---- Display derivations for the September 2026 redesign ---------------
+   The redesign's data shape asks for several fields the public API does not
+   send — see DOC/Silverback Barbell redesign/. Three of them (tag, rirTarget,
+   phase) have no source at all and are left out of the build rather than
+   faked. The rest derive cleanly from the contract, and derive here so the
+   pages and the client-side "today" refresh cannot drift apart. */
+
+/** "SEP 20, 2026" — the hero card and row format. */
+export function formatShortDate(date: string): string {
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${date}T00:00:00Z`)).toUpperCase();
+}
+
+/**
+ * The hero card shows a short title: "RESET THE RACK", not the full
+ * "RESET THE RACK — DELOAD SQUAT + HIP STRENGTH". House notation puts an em
+ * dash between the name and its subtitle, so the split is reliable — but a
+ * workout named without one keeps its whole name rather than being truncated
+ * at some arbitrary width.
+ */
+export function shortTitle(name: string): string {
+  return name.split('—')[0]?.trim() || name;
+}
+
+/** Block indices are rendered "01", "02" … and are positional, not stored. */
+export function blockNumber(index: number): string {
+  return String(index + 1).padStart(2, '0');
+}
+
+/**
+ * The homepage block grid lists the first two movements and counts the rest:
+ * "Back Squat, Hip Thrust +3". Returns null for an empty block so the caller
+ * can omit the line entirely instead of printing a stray "+0".
+ */
+export function blockSummary(block: WorkoutBlock): string | null {
+  const names = block.movements.map((movement) => movement.name);
+  if (names.length === 0) return null;
+  const shown = names.slice(0, 2).join(', ');
+  const rest = names.length - 2;
+  return rest > 0 ? `${shown} +${rest}` : shown;
+}
+
+/**
+ * "8 BLOCKS", "60–75 MIN" — the uppercase mono meta row on the workout page.
+ * Duration is omitted when the contract sends null for both bounds.
+ */
+export function workoutMeta(workout: Workout): string[] {
+  const meta = [`${workout.blocks.length} ${workout.blocks.length === 1 ? 'BLOCK' : 'BLOCKS'}`];
+  const duration = formatDuration(workout);
+  if (duration) meta.push(duration.replace(' min', ' MIN'));
+  return meta;
+}
+
+/**
+ * Where the header's "Today" link and "START TODAY" button point. Falls back
+ * to the archive on a site with nothing published, so the nav never links a
+ * page that was not generated.
+ */
+export async function getTodayHref(): Promise<string> {
+  const today = await getTodayWorkout();
+  return today ? `/workouts/${today.slug}/` : '/workouts/';
 }

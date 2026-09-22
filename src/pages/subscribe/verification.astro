@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import EditorialPage from '../../components/EditorialPage.astro';
 ---
 
 <BaseLayout title="Verification failed | SilverBack Barbell Club" description="The signup could not be verified." canonicalPath="/subscribe/verification/">
-  <section class="page-section"><div class="site-shell"><p class="eyebrow">Verification needed</p><h1>We could not verify that submission.</h1><p class="standfirst">Please return to the form, complete the verification, and try once more.</p><p><a href="/#updates">Return to the signup form</a>.</p></div></section>
+  <EditorialPage eyebrow="Verification needed" title="We could not verify that submission.">
+    <p>Please return to the form, complete the verification, and try once more.</p>
+    <p><a href="/updates/">Return to the signup form</a>.</p>
+  </EditorialPage>
 </BaseLayout>

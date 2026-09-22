@@ -1,57 +1,381 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SignupForm from '../components/SignupForm.astro';
-import WorkoutArticle from '../components/WorkoutArticle.astro';
-import { formatDuration, formatSessionLabelDate, formatWorkoutDate, getAllWorkouts, getNewYorkDate, getPublicApiBaseUrl, getTodayWorkout } from '../lib/workouts';
+import SessionCard from '../components/SessionCard.astro';
+import BlockGrid from '../components/BlockGrid.astro';
+import { media } from '../lib/media';
+import { homepage } from '../lib/site';
+import {
+  formatDuration,
+  formatShortDate,
+  getAllWorkouts,
+  getNewYorkDate,
+  getPublicApiBaseUrl,
+  getTodayWorkout,
+} from '../lib/workouts';
 
 const [workouts, todayFromApi] = await Promise.all([getAllWorkouts(), getTodayWorkout()]);
-const featured = todayFromApi ?? workouts[0];
-const sessionLabel = featured
-  ? featured.date === getNewYorkDate() ? "Today's session" : `Latest session · ${formatSessionLabelDate(featured.date)}`
-  : 'Latest session';
-const recent = workouts.filter((workout) => workout.slug !== featured?.slug).slice(0, 8);
+const featured = todayFromApi ?? workouts[0] ?? null;
+
+/* Amendment 02: when nothing is published for today the API falls back to the
+   most recent session, and the site must say so rather than calling a Tuesday
+   workout "today". The hero card's kicker switches on this. */
+const isToday = featured?.date === getNewYorkDate();
+
+const recent = workouts
+  .filter((workout) => workout.slug !== featured?.slug)
+  .slice(0, homepage.recentCount);
+
+const archiveHref = '/workouts/';
+const sessionHref = featured ? `/workouts/${featured.slug}/` : archiveHref;
 ---
 
 <BaseLayout
-  title="SilverBack Barbell Club | Strength for Life"
-  description="Workouts for strength, resilience, and longevity — without burnout, ego lifting, or unnecessary complexity."
+  title="SilverBack Barbell Club | Strength for the Long Run"
+  description="Workouts built for strength, resilience, and longevity. No burnout, no ego lifting, no unnecessary complexity."
   canonicalPath="/"
 >
-  <section class="page-section">
-    <div class="site-shell">
-      <p class="eyebrow">SilverBack Barbell Club</p>
-      <h1>Strength for Life.<br />Resilience for the Long Run.</h1>
-      <p class="standfirst">We design workouts to build strength, resilience, and longevity — without burnout, ego lifting, or unnecessary complexity.</p>
-    </div>
-  </section>
+  <section class="hero band">
+    {media.hero.src && (
+      <div class="hero__media">
+        <img src={media.hero.src} alt={media.hero.alt} width={media.hero.width} height={media.hero.height} fetchpriority="high" />
+      </div>
+    )}
+    <div class="hero__wash"></div>
 
-  <section class="page-section" data-live-today data-api-url={`${getPublicApiBaseUrl()}/api/public/today`}>
-    <div class="site-shell">
-      <div class="section-heading"><h2 data-session-label>{sessionLabel}</h2>{featured && <a data-permanent-link href={`/workouts/${featured.slug}/`}>Permanent link</a>}</div>
-      <div data-live-workout-slot>
-        {featured ? <WorkoutArticle workout={featured} headingLevel="h2" liveRegion /> : <p data-empty-workouts>No sessions are published yet. The first one will appear here when it is ready.</p>}
+    <div class="hero__inner">
+      <div>
+        <p class="eyebrow hero__eyebrow">Strength for the long run</p>
+        <h1 class="hero__title">LIFT WELL.<br />KEEP LIFTING.<br />FOR DECADES.</h1>
+        <p class="hero__lead">Workouts built for strength, resilience, and longevity. No burnout, no ego lifting, no unnecessary complexity.</p>
+        <div class="hero__actions">
+          <a
+            class="btn btn--primary"
+            href={sessionHref}
+            data-session-href
+            data-label-today="Start today's session"
+            data-label-fallback="Start the latest session"
+          >
+            <span data-session-label>{featured && isToday ? "Start today's session" : 'Start the latest session'}</span>
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--ghost" href={archiveHref}>Browse all workouts</a>
+        </div>
+      </div>
+
+      <div data-live-today data-api-url={`${getPublicApiBaseUrl()}/api/public/today`}>
+        {featured ? (
+          <SessionCard workout={featured} isToday={isToday} />
+        ) : (
+          <p class="hero__empty">No sessions are published yet. The first one will appear here when it is ready.</p>
+        )}
       </div>
     </div>
   </section>
 
-  <section class="page-section">
-    <div class="site-shell">
-      <div class="section-heading"><h2>Recent sessions</h2><a href="/workouts/">Full archive</a></div>
-      {recent.length === 0 && <p>No earlier sessions are in the archive yet.</p>}
-      <ol class="archive-list">
-        {recent.map((workout) => (
-          <li>
-            <time datetime={workout.date}>{formatWorkoutDate(workout.date)}</time>
-            <a href={`/workouts/${workout.slug}/`}>{workout.name}</a>
-            {formatDuration(workout) && <span class="archive-list__minutes">{formatDuration(workout)}</span>}
-          </li>
-        ))}
-      </ol>
+  <section class="band band--panel">
+    <div class="principles">
+      <div class="principles__item">
+        <div class="principles__kicker">01 / LOAD</div>
+        <h2 class="principles__title">Heavy enough. Never reckless.</h2>
+        <p class="principles__body">Every set carries a reps-in-reserve target, so you leave the gym able to come back tomorrow.</p>
+      </div>
+      <div class="principles__item">
+        <div class="principles__kicker">02 / JOINTS</div>
+        <h2 class="principles__title">Mobility is part of the work.</h2>
+        <p class="principles__body">Hips, ankles, and thoracic spine get trained in every session, not bolted on at the end.</p>
+      </div>
+      <div class="principles__item">
+        <div class="principles__kicker">03 / RHYTHM</div>
+        <h2 class="principles__title">Deload weeks are scheduled.</h2>
+        <p class="principles__body">Progress is a multi-year line. We plan the easy weeks as carefully as the hard ones.</p>
+      </div>
     </div>
   </section>
 
-  <section class="page-section" id="updates">
-    <div class="site-shell"><SignupForm /></div>
+  {homepage.showSessionPreview && featured && (
+    <section class="band">
+      <div class="shell band__inner">
+        <div class="section-head">
+          <h2
+            data-session-heading
+            data-label-today="TODAY, BLOCK BY BLOCK"
+            data-label-fallback="THE SESSION, BLOCK BY BLOCK"
+          >{isToday ? 'TODAY, BLOCK BY BLOCK' : 'THE SESSION, BLOCK BY BLOCK'}</h2>
+          <a class="section-link" href={sessionHref} data-session-href>Full session →</a>
+        </div>
+        <BlockGrid workout={featured} />
+      </div>
+    </section>
+  )}
+
+  <section class="band band--panel">
+    <div class="shell band__inner audience">
+      <div class="audience__media">
+        {media.homeSecondary.src ? (
+          <img src={media.homeSecondary.src} alt={media.homeSecondary.alt} width={media.homeSecondary.width} height={media.homeSecondary.height} loading="lazy" />
+        ) : (
+          <div class="audience__placeholder"></div>
+        )}
+      </div>
+      <div>
+        <p class="eyebrow audience__eyebrow">Who this is for</p>
+        <h2 class="audience__title">You've got decades of lifting left. Train like it.</h2>
+        <p class="audience__body">Most programs are written for people with nothing to protect. Ours are written for people with knees, backs, jobs, and a long horizon.</p>
+        <a class="section-link audience__link" href="/about/">Read the method <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
   </section>
+
+  <section class="band band--flush">
+    <div class="shell recent">
+      <div class="section-head">
+        <h2>RECENT SESSIONS</h2>
+        <a class="section-link" href={archiveHref}>Full archive →</a>
+      </div>
+      {recent.length === 0 ? (
+        <p class="recent__empty">No earlier sessions are in the archive yet.</p>
+      ) : (
+        <div class="row-list">
+          {recent.map((workout) => (
+            <a class="row row--recent" href={`/workouts/${workout.slug}/`}>
+              <span class="row__date">{formatShortDate(workout.date)}</span>
+              <span class="row__title">{workout.name}</span>
+              <span class="row__meta">{formatDuration(workout)}</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
   <script>import '../scripts/today';</script>
 </BaseLayout>
+
+<style>
+  /* ---- Hero ---------------------------------------------------------- */
+
+  .hero {
+    position: relative;
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    /* The photograph is atmosphere, not information — it sits well under the
+       text and the gradient below finishes the job. */
+    opacity: 0.32;
+  }
+
+  .hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Left-to-right wash so the copy column keeps its contrast whatever the
+     photograph turns out to be. It is painted even with no photograph, which
+     keeps the hero's weighting identical either way. */
+  .hero__wash {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #161718 32%, rgba(22, 23, 24, 0.72) 62%, rgba(22, 23, 24, 0.35) 100%);
+    pointer-events: none;
+  }
+
+  .hero__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 56px;
+    align-items: end;
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 96px var(--gutter) 88px;
+  }
+
+  .hero__eyebrow {
+    margin-bottom: 24px;
+  }
+
+  .hero__title {
+    margin-bottom: 26px;
+    font-size: clamp(46px, 6.4vw, 92px);
+    line-height: 0.94;
+    letter-spacing: 0.005em;
+  }
+
+  .hero__lead {
+    max-width: 52ch;
+    margin-bottom: 38px;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--text-body);
+  }
+
+  .hero__actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .hero__empty {
+    padding: 30px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line-mid);
+    border-top: 3px solid var(--bone);
+    color: var(--text-body-dim);
+  }
+
+  @media (max-width: 880px) {
+    .hero__inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+  }
+
+  /* ---- Principles ---------------------------------------------------- */
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  .principles__item {
+    padding: 44px 36px;
+    border-right: 1px solid var(--line);
+  }
+
+  /* The outer two align to the shell's edges rather than carrying padding
+     that would push them off the grid the rest of the page sits on. */
+  .principles__item:first-child {
+    padding-left: 0;
+  }
+
+  .principles__item:last-child {
+    padding-right: 0;
+    border-right: none;
+  }
+
+  .principles__kicker {
+    margin-bottom: 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--bone);
+  }
+
+  .principles__title {
+    margin-bottom: 10px;
+    font-size: 22px;
+  }
+
+  .principles__body {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-body-dim);
+  }
+
+  /* One column below 880px, with horizontal rules where the verticals were. */
+  @media (max-width: 880px) {
+    .principles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .principles__item,
+    .principles__item:first-child,
+    .principles__item:last-child {
+      padding: 30px 0;
+      border-right: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .principles__item:first-child {
+      border-top: none;
+    }
+  }
+
+  /* ---- Who this is for ------------------------------------------------ */
+
+  .audience {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 56px;
+    align-items: center;
+  }
+
+  .audience__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .audience__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Until a photograph is supplied the slot holds its shape as a plain dark
+     panel, so the section's proportions are the designed ones rather than
+     collapsing to a text column that would have to be re-judged later. */
+  .audience__placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-base);
+    border: 1px solid var(--line);
+  }
+
+  .audience__eyebrow {
+    margin-bottom: 18px;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+  }
+
+  .audience__title {
+    margin-bottom: 20px;
+    font-size: clamp(30px, 3.4vw, 46px);
+    line-height: 1.04;
+  }
+
+  .audience__body {
+    max-width: 54ch;
+    margin-bottom: 28px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text-body);
+  }
+
+  .audience__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+  }
+
+  @media (max-width: 880px) {
+    .audience {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+  }
+
+  /* ---- Recent sessions ------------------------------------------------ */
+
+  .recent {
+    padding-top: 72px;
+    padding-bottom: 96px;
+  }
+
+  .recent .section-head {
+    margin-bottom: 28px;
+  }
+
+  .recent__empty {
+    color: var(--text-body-dim);
+    font-size: 17px;
+  }
+</style>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="./image-slot.js"></script>
+<style>
+  html, body { margin:0; padding:0; background:#0E0F10; }
+  * { box-sizing:border-box; }
+  a { color:#E4E1D6; text-decoration:none; }
+  a:hover { color:#FFFFFF; }
+  ::selection { background:#E4E1D6; color:#0E0F10; }
+  @media (max-width:880px) {
+    [data-r="split"] { grid-template-columns:minmax(0,1fr) !important; gap:40px !important; padding-top:64px !important; padding-bottom:64px !important; }
+    [data-r="cols3"] { grid-template-columns:minmax(0,1fr) !important; }
+    [data-r="cols3"] > div { border-right:none !important; border-top:1px solid #2B2D2F; padding:30px 0 !important; }
+    [data-r="arow"], [data-r="rrow"] { grid-template-columns:minmax(0,1fr) auto !important; gap:6px 16px !important; }
+    [data-r="arow"] > :nth-child(2), [data-r="rrow"] > :nth-child(2) { grid-column:1 / -1; grid-row:2; order:3; }
+    [data-r="arow"] > :nth-child(4) { text-align:left !important; grid-column:1 / -1; grid-row:3; order:4; }
+    [data-r="stats"] { grid-template-columns:1fr 1fr !important; }
+  }
+  @media (max-width:620px) {
+    [data-r="navrow"] { gap:16px !important; }
+    [data-r="nav"] { gap:16px !important; width:100%; justify-content:flex-start !important; margin-left:0 !important; }
+  }
+</style>
+</helmet>
+
+<div style="background:#161718;color:#EDEFF1;font-family:'IBM Plex Sans',system-ui,sans-serif;min-height:100vh;overflow-x:hidden">
+
+  <header style="position:sticky;top:0;z-index:50;background:rgba(15,16,10,0.92);backdrop-filter:blur(10px);border-bottom:1px solid #2B2D2F">
+    <div style="max-width:1240px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;gap:32px;flex-wrap:wrap" data-r="navrow">
+      <div onClick="{{ goHome }}" style="display:flex;align-items:center;gap:12px;cursor:pointer;flex-shrink:0">
+        <div style="width:34px;height:34px;border:2px solid #E4E1D6;border-radius:50%;display:flex;align-items:center;justify-content:center">
+          <div style="width:16px;height:4px;background:#E4E1D6;border-radius:1px"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;line-height:1">
+          <span style="font-family:Anton,sans-serif;font-size:17px;letter-spacing:0.06em">SILVERBACK</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:0.22em;color:#8C8F93;margin-top:3px">BARBELL CLUB</span>
+        </div>
+      </div>
+      <nav data-r="nav" style="display:flex;gap:28px;margin-left:auto;align-items:center;flex-wrap:wrap">
+        <span onClick="{{ goWorkout }}" style="font-size:14px;font-weight:500;letter-spacing:0.02em;color:#C6C9CD;cursor:pointer">Today</span>
+        <span onClick="{{ goArchive }}" style="font-size:14px;font-weight:500;letter-spacing:0.02em;color:#C6C9CD;cursor:pointer">Workouts</span>
+        <span onClick="{{ goAbout }}" style="font-size:14px;font-weight:500;letter-spacing:0.02em;color:#C6C9CD;cursor:pointer">About</span>
+        <span style="font-size:14px;font-weight:500;letter-spacing:0.02em;color:#C6C9CD;cursor:pointer">3-2-1 Log</span>
+        <span onClick="{{ goWorkout }}" style="font-size:13px;font-weight:600;letter-spacing:0.04em;background:#E4E1D6;color:#121314;padding:10px 18px;border-radius:2px;cursor:pointer" style-hover="background:#FFFFFF">START TODAY</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ HOME ============ -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <main>
+    <section style="position:relative;border-bottom:1px solid #2B2D2F">
+      <div style="position:absolute;inset:0;opacity:0.32">
+        <image-slot id="sb-hero" shape="rect" fit="cover" placeholder="Drop a wide rack / plates photo"></image-slot>
+      </div>
+      <div style="position:absolute;inset:0;background:linear-gradient(90deg,#161718 32%,rgba(23,24,15,0.72) 62%,rgba(23,24,15,0.35) 100%);pointer-events:none"></div>
+      <div style="position:relative;max-width:1240px;margin:0 auto;padding:96px 28px 88px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:56px;align-items:end" data-r="split">
+        <div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.24em;color:#E4E1D6;margin-bottom:24px">STRENGTH FOR THE LONG RUN</div>
+          <h1 style="font-family:Anton,sans-serif;font-size:clamp(46px,6.4vw,92px);line-height:0.94;letter-spacing:0.005em;margin:0 0 26px;text-wrap:balance">LIFT WELL.<br />KEEP LIFTING.<br />FOR DECADES.</h1>
+          <p style="font-size:19px;line-height:1.55;color:#BCBFC3;max-width:52ch;margin:0 0 38px;text-wrap:pretty">Workouts built for strength, resilience, and longevity. No burnout, no ego lifting, no unnecessary complexity.</p>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+            <span onClick="{{ goWorkout }}" style="display:inline-flex;align-items:center;gap:12px;background:#E4E1D6;color:#121314;font-size:16px;font-weight:600;letter-spacing:0.02em;padding:18px 30px;border-radius:2px;cursor:pointer" style-hover="background:#FFFFFF">Start today's session <span style="font-size:18px">→</span></span>
+            <span onClick="{{ goArchive }}" style="display:inline-flex;align-items:center;padding:18px 26px;border:1px solid #454749;color:#D2D5D9;font-size:16px;font-weight:500;border-radius:2px;cursor:pointer" style-hover="border-color:#E4E1D6;color:#EDEFF1">Browse all workouts</span>
+          </div>
+        </div>
+
+        <div onClick="{{ goWorkout }}" style="background:#121314;border:1px solid #3A3C3F;border-top:3px solid #E4E1D6;padding:30px 30px 26px;cursor:pointer;box-shadow:0 24px 60px rgba(0,0,0,0.45)" style-hover="border-color:#E4E1D6">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.18em;color:#8C8F93;margin-bottom:18px">
+            <span style="color:#E4E1D6">TODAY'S SESSION</span>
+            <span>SEP 20, 2026</span>
+          </div>
+          <h2 style="font-family:Anton,sans-serif;font-size:29px;line-height:1.08;margin:0 0 16px;letter-spacing:0.01em">RESET THE RACK</h2>
+          <p style="font-size:15px;line-height:1.5;color:#A7AAAE;margin:0 0 24px">Deload squat + hip strength. Everything light and technically clean.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#2B2D2F;border:1px solid #2B2D2F;margin-bottom:24px" data-r="stats">
+            <div style="background:#121314;padding:14px 12px">
+              <div style="font-family:Anton,sans-serif;font-size:24px;line-height:1">8</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.14em;color:#8C8F93;margin-top:5px">BLOCKS</div>
+            </div>
+            <div style="background:#121314;padding:14px 12px">
+              <div style="font-family:Anton,sans-serif;font-size:24px;line-height:1">60–75</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.14em;color:#8C8F93;margin-top:5px">MINUTES</div>
+            </div>
+            <div style="background:#121314;padding:14px 12px">
+              <div style="font-family:Anton,sans-serif;font-size:24px;line-height:1">4</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.14em;color:#8C8F93;margin-top:5px">RIR TARGET</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;color:#E4E1D6;font-size:15px;font-weight:600">
+            <span>Open the session</span><span style="font-size:18px">→</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="border-bottom:1px solid #2B2D2F;background:#121314">
+      <div style="max-width:1240px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))" data-r="cols3">
+        <div style="padding:44px 36px 44px 0;border-right:1px solid #2B2D2F">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.2em;color:#E4E1D6;margin-bottom:14px">01 / LOAD</div>
+          <h3 style="font-family:Anton,sans-serif;font-size:22px;margin:0 0 10px;letter-spacing:0.01em">Heavy enough. Never reckless.</h3>
+          <p style="font-size:15px;line-height:1.55;color:#A7AAAE;margin:0">Every set carries a reps-in-reserve target, so you leave the gym able to come back tomorrow.</p>
+        </div>
+        <div style="padding:44px 36px;border-right:1px solid #2B2D2F">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.2em;color:#E4E1D6;margin-bottom:14px">02 / JOINTS</div>
+          <h3 style="font-family:Anton,sans-serif;font-size:22px;margin:0 0 10px;letter-spacing:0.01em">Mobility is part of the work.</h3>
+          <p style="font-size:15px;line-height:1.55;color:#A7AAAE;margin:0">Hips, ankles, and thoracic spine get trained in every session, not bolted on at the end.</p>
+        </div>
+        <div style="padding:44px 0 44px 36px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.2em;color:#E4E1D6;margin-bottom:14px">03 / RHYTHM</div>
+          <h3 style="font-family:Anton,sans-serif;font-size:22px;margin:0 0 10px;letter-spacing:0.01em">Deload weeks are scheduled.</h3>
+          <p style="font-size:15px;line-height:1.55;color:#A7AAAE;margin:0">Progress is a multi-year line. We plan the easy weeks as carefully as the hard ones.</p>
+        </div>
+      </div>
+    </section>
+
+    <sc-if value="{{ showPreview }}" hint-placeholder-val="{{ true }}">
+    <section style="border-bottom:1px solid #2B2D2F">
+      <div style="max-width:1240px;margin:0 auto;padding:72px 28px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:32px;flex-wrap:wrap">
+          <h2 style="font-family:Anton,sans-serif;font-size:32px;margin:0;letter-spacing:0.01em">TODAY, BLOCK BY BLOCK</h2>
+          <span onClick="{{ goWorkout }}" style="font-size:15px;font-weight:600;color:#E4E1D6;cursor:pointer">Full session →</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:#2B2D2F;border:1px solid #2B2D2F">
+          <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="8">
+            <div onClick="{{ goWorkout }}" style="background:#161718;padding:22px 22px 20px;cursor:pointer" style-hover="background:#1C1D1F">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.16em;color:#E4E1D6;margin-bottom:10px">{{ b.num }}</div>
+              <div style="font-family:Anton,sans-serif;font-size:19px;line-height:1.15;margin-bottom:10px;letter-spacing:0.01em">{{ b.upper }}</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8C8F93">{{ b.scheme }}</div>
+              <div style="font-size:13px;color:#A7AAAE;margin-top:12px;line-height:1.45">{{ b.summary }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <section style="border-bottom:1px solid #2B2D2F;background:#121314">
+      <div style="max-width:1240px;margin:0 auto;padding:72px 28px;display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:56px;align-items:center" data-r="split">
+        <div style="position:relative;aspect-ratio:4/3">
+          <image-slot id="sb-home-2" shape="rect" fit="cover" placeholder="Drop an equipment detail photo"></image-slot>
+        </div>
+        <div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.22em;color:#E4E1D6;margin-bottom:18px">WHO THIS IS FOR</div>
+          <h2 style="font-family:Anton,sans-serif;font-size:clamp(30px,3.4vw,46px);line-height:1.04;margin:0 0 20px;letter-spacing:0.01em">You've got decades of lifting left. Train like it.</h2>
+          <p style="font-size:17px;line-height:1.6;color:#BCBFC3;margin:0 0 28px;max-width:54ch;text-wrap:pretty">Most programs are written for people with nothing to protect. Ours are written for people with knees, backs, jobs, and a long horizon.</p>
+          <span onClick="{{ goAbout }}" style="display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600;color:#E4E1D6;cursor:pointer">Read the method <span>→</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div style="max-width:1240px;margin:0 auto;padding:72px 28px 96px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:28px;flex-wrap:wrap">
+          <h2 style="font-family:Anton,sans-serif;font-size:32px;margin:0;letter-spacing:0.01em">RECENT SESSIONS</h2>
+          <span onClick="{{ goArchive }}" style="font-size:15px;font-weight:600;color:#E4E1D6;cursor:pointer">Full archive →</span>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ recentHome }}" as="s" hint-placeholder-count="5">
+            <div onClick="{{ goWorkout }}" style="display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:24px;align-items:center;padding:20px 12px;border-top:1px solid #2B2D2F;cursor:pointer" data-r="rrow" style-hover="background:#1C1D1F">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#8C8F93;letter-spacing:0.06em">{{ s.date }}</span>
+              <span style="font-size:17px;font-weight:500;color:#E1E4E8">{{ s.title }}</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8C8F93">{{ s.dur }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ============ WORKOUT ============ -->
+  <sc-if value="{{ isWorkout }}" hint-placeholder-val="{{ false }}">
+  <main>
+    <section style="border-bottom:1px solid #2B2D2F;background:#121314">
+      <div style="max-width:1100px;margin:0 auto;padding:56px 28px 48px">
+        <div onClick="{{ goArchive }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.14em;color:#8C8F93;margin-bottom:26px;cursor:pointer">← ALL WORKOUTS</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.2em;color:#E4E1D6;margin-bottom:16px">SEPTEMBER 20, 2026 · DELOAD WEEK</div>
+        <h1 style="font-family:Anton,sans-serif;font-size:clamp(34px,5vw,62px);line-height:1;margin:0 0 22px;letter-spacing:0.01em;text-wrap:balance">RESET THE RACK — DELOAD SQUAT + HIP STRENGTH</h1>
+        <p style="font-size:18px;line-height:1.6;color:#BCBFC3;max-width:68ch;margin:0 0 32px;text-wrap:pretty">Maintain squat strength and hip control while reducing fatigue through lighter loading and lower overall stress. Everything should feel light and technically clean. Keep approximately 4 RIR on all loaded strength and accessory work. No grinding reps.</p>
+        <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#8C8F93;letter-spacing:0.08em">
+          <span>8 BLOCKS</span><span>60–75 MIN</span><span style="color:#E4E1D6">4 RIR TARGET</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div style="max-width:1100px;margin:0 auto;padding:8px 28px 40px">
+        <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="8">
+          <div style="border-bottom:1px solid #2B2D2F;padding:34px 0">
+            <div style="display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:18px">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#E4E1D6;letter-spacing:0.14em">{{ b.num }}</span>
+              <h2 style="font-family:Anton,sans-serif;font-size:26px;margin:0;letter-spacing:0.01em">{{ b.upper }}</h2>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8C8F93;margin-left:auto;letter-spacing:0.06em">{{ b.scheme }}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:1px;background:#232527;border:1px solid #232527">
+              <sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3">
+                <div style="background:#1A1B1C;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:15px 18px">
+                  <span style="font-size:16px;color:#E1E4E8">{{ it.name }}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:#E4E1D6;white-space:nowrap">{{ it.detail }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+        <div style="padding:40px 0 80px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+          <span style="display:inline-flex;align-items:center;gap:12px;background:#E4E1D6;color:#121314;font-size:16px;font-weight:600;padding:18px 30px;border-radius:2px;cursor:pointer" style-hover="background:#FFFFFF">Log this session in 3-2-1 <span style="font-size:18px">→</span></span>
+          <span onClick="{{ goArchive }}" style="display:inline-flex;align-items:center;padding:18px 26px;border:1px solid #454749;color:#D2D5D9;font-size:16px;font-weight:500;border-radius:2px;cursor:pointer" style-hover="border-color:#E4E1D6">Previous session</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ============ ARCHIVE ============ -->
+  <sc-if value="{{ isArchive }}" hint-placeholder-val="{{ false }}">
+  <main>
+    <section style="border-bottom:1px solid #2B2D2F;background:#121314">
+      <div style="max-width:1240px;margin:0 auto;padding:64px 28px 44px">
+        <h1 style="font-family:Anton,sans-serif;font-size:clamp(38px,5.2vw,64px);line-height:1;margin:0 0 18px;letter-spacing:0.01em">WORKOUT ARCHIVE</h1>
+        <p style="font-size:18px;line-height:1.55;color:#BCBFC3;max-width:56ch;margin:0 0 30px">Every session we've published. Repeat any of them — the programming holds up.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+            <span onClick="{{ f.pick }}" style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.12em;padding:9px 16px;border:1px solid {{ f.border }};background:{{ f.bg }};color:{{ f.fg }};border-radius:2px;cursor:pointer">{{ f.label }}</span>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div style="max-width:1240px;margin:0 auto;padding:12px 28px 96px">
+        <sc-for list="{{ archive }}" as="s" hint-placeholder-count="8">
+          <div onClick="{{ goWorkout }}" style="display:grid;grid-template-columns:130px minmax(0,1fr) 120px 90px;gap:24px;align-items:center;padding:22px 12px;border-bottom:1px solid #2B2D2F;cursor:pointer" data-r="arow" style-hover="background:#1C1D1F">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#8C8F93;letter-spacing:0.06em">{{ s.date }}</span>
+            <span style="font-size:17.5px;font-weight:500;color:#E1E4E8">{{ s.title }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#E4E1D6">{{ s.tag }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8C8F93;text-align:right">{{ s.dur }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ============ ABOUT ============ -->
+  <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+  <main>
+    <section style="border-bottom:1px solid #2B2D2F">
+      <div style="max-width:1000px;margin:0 auto;padding:88px 28px 72px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.22em;color:#E4E1D6;margin-bottom:22px">THE METHOD</div>
+        <h1 style="font-family:Anton,sans-serif;font-size:clamp(38px,5.6vw,70px);line-height:1;margin:0 0 28px;letter-spacing:0.01em;text-wrap:balance">We train for the next twenty years, not the next twelve weeks.</h1>
+        <p style="font-size:20px;line-height:1.6;color:#BCBFC3;max-width:62ch;margin:0;text-wrap:pretty">SilverBack Barbell Club exists for lifters who intend to still be under a bar in their sixties and seventies. That changes what a good workout looks like.</p>
+      </div>
+    </section>
+
+    <section style="border-bottom:1px solid #2B2D2F;background:#121314">
+      <div style="max-width:1240px;margin:0 auto;padding:0 28px">
+        <div style="position:relative;height:420px;margin:0 -28px">
+          <image-slot id="sb-about" shape="rect" fit="cover" placeholder="Drop a wide gym interior photo"></image-slot>
+        </div>
+      </div>
+    </section>
+
+    <section style="border-bottom:1px solid #2B2D2F;background:#121314">
+      <div style="max-width:1000px;margin:0 auto;padding:72px 28px;display:flex;flex-direction:column;gap:2px">
+        <sc-for list="{{ principles }}" as="p" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:80px minmax(0,1fr);gap:28px;padding:30px 0;border-top:1px solid #2B2D2F;align-items:start">
+            <span style="font-family:Anton,sans-serif;font-size:36px;color:#3E4144;line-height:0.9">{{ p.num }}</span>
+            <div>
+              <h3 style="font-family:Anton,sans-serif;font-size:24px;margin:0 0 12px;letter-spacing:0.01em">{{ p.title }}</h3>
+              <p style="font-size:16.5px;line-height:1.6;color:#A7AAAE;margin:0;max-width:60ch;text-wrap:pretty">{{ p.body }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section>
+      <div style="max-width:1000px;margin:0 auto;padding:80px 28px 100px;text-align:center">
+        <h2 style="font-family:Anton,sans-serif;font-size:clamp(30px,4vw,48px);line-height:1.05;margin:0 0 26px;letter-spacing:0.01em">Today's session is already written.</h2>
+        <span onClick="{{ goWorkout }}" style="display:inline-flex;align-items:center;gap:12px;background:#E4E1D6;color:#121314;font-size:16px;font-weight:600;padding:18px 32px;border-radius:2px;cursor:pointer" style-hover="background:#FFFFFF">Start today's session <span style="font-size:18px">→</span></span>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <footer style="border-top:1px solid #2B2D2F;background:#0E0F10">
+    <div style="max-width:1240px;margin:0 auto;padding:48px 28px;display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:center">
+      <div>
+        <div style="font-family:Anton,sans-serif;font-size:18px;letter-spacing:0.06em;margin-bottom:8px">SILVERBACK BARBELL CLUB</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.14em;color:#8C8F93">STRENGTH FOR THE LONG RUN</div>
+      </div>
+      <div style="display:flex;gap:26px;font-size:14px;color:#A7AAAE">
+        <span onClick="{{ goWorkout }}" style="cursor:pointer">Today</span>
+        <span onClick="{{ goArchive }}" style="cursor:pointer">Workouts</span>
+        <span onClick="{{ goAbout }}" style="cursor:pointer">About</span>
+        <span style="cursor:pointer">3-2-1 Log</span>
+        <span style="cursor:pointer">Bolt Training ↗</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showSessionPreview&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Homepage&quot;},&quot;recentCount&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:5,&quot;min&quot;:3,&quot;max&quot;:7,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Homepage&quot;}}">
+const BLOCKS = [
+  { num: "01", name: "Warm-Up", scheme: "2 rounds", items: [
+    { name: "Jump Rope", detail: "60" },
+    { name: "90/90 Hip Flow", detail: "5/side" },
+    { name: "Ankle Dorsiflexion Mobility", detail: "8/side" },
+    { name: "Glute Bridge", detail: "12" },
+    { name: "Band Thoracic Extension", detail: "8" } ] },
+  { num: "02", name: "Movement Prep", scheme: "2 rounds", items: [
+    { name: "Bodyweight Squat", detail: "10" },
+    { name: "Heel-Elevated Goblet Squat", detail: "8" },
+    { name: "Hip Airplane", detail: "4/side" },
+    { name: "Bodyweight Split Squat", detail: "6/side" } ] },
+  { num: "03", name: "Primary Strength", scheme: "3 sets · Rest 120–150s", items: [
+    { name: "Back Squat", detail: "5 · 4 RIR" } ] },
+  { num: "04", name: "Hip Strength", scheme: "3 sets · Rest 75–90s", items: [
+    { name: "Barbell Hip Thrust", detail: "8 · 4 RIR" } ] },
+  { num: "05", name: "Unilateral Hip Strength", scheme: "3 sets · Rest 60–75s", items: [
+    { name: "Bulgarian Split Squat", detail: "6–8/side · 4 RIR" } ] },
+  { num: "06", name: "Hip Stability", scheme: "3 sets · Rest 60s", items: [
+    { name: "Hip Abductor Machine", detail: "12–15 · 4 RIR" } ] },
+  { num: "07", name: "Hip Mobility Strength", scheme: "3 sets · Rest 45–60s", items: [
+    { name: "90/90 Hip Flow", detail: "5/side" },
+    { name: "Hip Airplane", detail: "4/side" },
+    { name: "Cossack Squat", detail: "6/side" } ] },
+  { num: "08", name: "Warm-Down & Mobility", scheme: "2 rounds", items: [
+    { name: "Figure-Four Glute Stretch", detail: "30s/side" },
+    { name: "Hip Flexor Stretch", detail: "30s/side" },
+    { name: "90/90 Hip Flow", detail: "5/side" },
+    { name: "Ankle Dorsiflexion Mobility", detail: "8/side" },
+    { name: "Band Thoracic Extension", detail: "8" } ] }
+];
+
+const ARCHIVE = [
+  { date: "SEP 20, 2026", title: "RESET THE RACK — DELOAD SQUAT + HIP STRENGTH", dur: "60–75 min", tag: "LOWER" },
+  { date: "SEP 17, 2026", title: "PULL & DRIVE — BACK + GLUTES + ROW METCON", dur: "60–75 min", tag: "PULL" },
+  { date: "SEP 16, 2026", title: "ENGINE DROP — 400S + BODYWEIGHT LADDER", dur: "60–75 min", tag: "CONDITIONING" },
+  { date: "SEP 15, 2026", title: "BULLETPROOF CHASSIS", dur: "60–75 min", tag: "MOBILITY" },
+  { date: "SEP 14, 2026", title: "PRESS & BURN — BENCH + PUSH SUPERSETS", dur: "60–75 min", tag: "PUSH" },
+  { date: "SEP 13, 2026", title: "BUILT FROM THE GROUND — 5X5 BELT SQUAT LEG DAY", dur: "60–75 min", tag: "LOWER" },
+  { date: "SEP 10, 2026", title: "PRESSURE & FLIGHT — 5X5 SHOULDERS + EXPLOSIVE POWER", dur: "60–75 min", tag: "PUSH" },
+  { date: "SEP 10, 2026", title: "HINGE & HAUL — GLUTES + BACK", dur: "60–75 min", tag: "PULL" }
+];
+
+const PRINCIPLES = [
+  { num: "01", title: "Reps in reserve, always", body: "Loaded work is prescribed with an RIR target rather than a percentage of a max you may not have tested in years. You finish sets strong, which is how tendons and joints stay in the game." },
+  { num: "02", title: "Mobility inside the session", body: "Hip, ankle, and thoracic work is programmed as its own block, not as an optional cooldown. Range of motion you own is range of motion you can load." },
+  { num: "03", title: "Planned deloads", body: "Every training cycle includes a week where everything gets lighter on purpose. It is not a break from the program; it is the part of the program that lets the rest work." },
+  { num: "04", title: "Nothing complicated", body: "Barbells, dumbbells, bands, and a rack. No specialty equipment, no movements that take a month to learn, no session you need to decode before you start." }
+];
+
+class Component extends DCLogic {
+  state = { screen: "home", filter: "ALL" };
+  go(screen) { this.setState({ screen }); window.scrollTo(0, 0); }
+
+  renderVals() {
+    const { screen, filter } = this.state;
+    const showPreview = this.props.showSessionPreview ?? true;
+    const recentCount = this.props.recentCount ?? 5;
+    const tags = ["ALL", "LOWER", "PUSH", "PULL", "CONDITIONING", "MOBILITY"];
+    return {
+      isHome: screen === "home",
+      isWorkout: screen === "workout",
+      isArchive: screen === "archive",
+      isAbout: screen === "about",
+      goHome: () => this.go("home"),
+      goWorkout: () => this.go("workout"),
+      goArchive: () => this.go("archive"),
+      goAbout: () => this.go("about"),
+      showPreview,
+      blocks: BLOCKS.map(b => ({
+        num: b.num, upper: b.name.toUpperCase(), scheme: b.scheme, items: b.items,
+        summary: b.items.map(i => i.name).slice(0, 2).join(" · ") + (b.items.length > 2 ? " +" + (b.items.length - 2) : "")
+      })),
+      recentHome: ARCHIVE.slice(1, 1 + recentCount),
+      archive: filter === "ALL" ? ARCHIVE : ARCHIVE.filter(a => a.tag === filter),
+      filters: tags.map(t => ({
+        label: t, pick: () => this.setState({ filter: t }),
+        bg: t === filter ? "#E4E1D6" : "transparent",
+        fg: t === filter ? "#121314" : "#A7AAAE",
+        border: t === filter ? "#E4E1D6" : "#3A3C3F"
+      })),
+      principles: PRINCIPLES
+    };
+  }
+}
+
+</script>
+</body>
+</html>

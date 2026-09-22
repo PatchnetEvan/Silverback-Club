@@ -1,0 +1,41 @@
+---
+/**
+ * The plain text pages — 3-2-1 Log, 404, the signup confirmations — are not
+ * part of the four-screen redesign, but they still have to look like they
+ * belong to it. One shared shell so they cannot drift apart from each other
+ * or from the designed pages' rhythm.
+ */
+interface Props {
+  eyebrow?: string;
+  title: string;
+}
+
+const { eyebrow, title } = Astro.props;
+---
+
+<section class="band band--flush">
+  <div class="shell shell--prose page">
+    {eyebrow && <p class="eyebrow page__eyebrow">{eyebrow}</p>}
+    <h1 class="page__title">{title}</h1>
+    <div class="prose">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .page {
+    padding-top: 88px;
+    padding-bottom: 96px;
+  }
+
+  .page__eyebrow {
+    margin-bottom: 22px;
+  }
+
+  .page__title {
+    margin-bottom: 28px;
+    font-size: clamp(38px, 5.6vw, 70px);
+    line-height: 1;
+  }
+</style>

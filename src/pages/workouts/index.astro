@@ -1,36 +1,74 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatDuration, formatWorkoutDate, formatWorkoutMonth, getAllWorkouts, type Workout } from '../../lib/workouts';
+import { formatDuration, formatShortDate, getAllWorkouts } from '../../lib/workouts';
 
 const workouts = await getAllWorkouts();
-const months = new Map<string, Workout[]>();
-for (const workout of workouts) {
-  const month = formatWorkoutMonth(workout.date);
-  months.set(month, [...(months.get(month) ?? []), workout]);
-}
 ---
 
-<BaseLayout title="Workout Archive | SilverBack Barbell Club" description="The complete SilverBack Barbell Club workout archive, newest first." canonicalPath="/workouts/">
-  <section class="page-section">
-    <div class="site-shell">
-      <p class="eyebrow">The work, kept in order</p>
-      <h1>Workout archive</h1>
-      <p class="standfirst">Full sessions, newest first. Each one is built to be trained, adjusted, and returned to.</p>
-      {workouts.length === 0 && <p class="prose">No sessions are published yet. The archive will be here when the first one is ready.</p>}
-      {[...months.entries()].map(([month, monthWorkouts]) => (
-        <section class="archive-month">
-          <h2>{month}</h2>
-          <ol class="archive-list">
-            {monthWorkouts.map((workout) => (
-              <li>
-                <time datetime={workout.date}>{formatWorkoutDate(workout.date)}</time>
-                <a href={`/workouts/${workout.slug}/`}>{workout.name}</a>
-                {formatDuration(workout) && <span class="archive-list__minutes">{formatDuration(workout)}</span>}
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
+<BaseLayout
+  title="Workout Archive | SilverBack Barbell Club"
+  description="Every SilverBack Barbell Club session we've published, newest first."
+  canonicalPath="/workouts/"
+>
+  <section class="band band--panel">
+    <div class="shell head">
+      <h1 class="head__title">WORKOUT ARCHIVE</h1>
+      <p class="head__lead">Every session we've published. Repeat any of them — the programming holds up.</p>
+      {/* The handoff puts a tag filter row here — ALL / LOWER / PUSH / PULL /
+          CONDITIONING / MOBILITY — driven by a `tag` field on each workout.
+          The public API does not send one (see DOC/01-HANDOFF-321-public-api.md,
+          §5: the payload's keys are asserted exactly). Rather than infer a
+          training category from a workout's name and quietly mislabel
+          sessions, the row is left out until Track A publishes the field. */}
+    </div>
+  </section>
+
+  <section class="band band--flush">
+    <div class="shell list">
+      {workouts.length === 0 ? (
+        <p class="list__empty">No sessions are published yet. The archive will be here when the first one is ready.</p>
+      ) : (
+        <div class="row-list">
+          {workouts.map((workout) => (
+            <a class="row row--archive" href={`/workouts/${workout.slug}/`}>
+              <span class="row__date">{formatShortDate(workout.date)}</span>
+              <span class="row__title">{workout.name}</span>
+              <span class="row__meta">{formatDuration(workout)}</span>
+            </a>
+          ))}
+        </div>
+      )}
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .head {
+    padding-top: 64px;
+    padding-bottom: 44px;
+  }
+
+  .head__title {
+    margin-bottom: 18px;
+    font-size: clamp(38px, 5.2vw, 64px);
+    line-height: 1;
+  }
+
+  .head__lead {
+    max-width: 56ch;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--text-body);
+  }
+
+  .list {
+    padding-top: 12px;
+    padding-bottom: 96px;
+  }
+
+  .list__empty {
+    padding-top: 40px;
+    font-size: 17px;
+    color: var(--text-body-dim);
+  }
+</style>

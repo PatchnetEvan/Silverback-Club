@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import EditorialPage from '../../components/EditorialPage.astro';
 ---
 
 <BaseLayout title="You’re on the list | SilverBack Barbell Club" description="Your SilverBack workout email signup was received." canonicalPath="/subscribe/success/">
-  <section class="page-section"><div class="site-shell"><p class="eyebrow">Signup received</p><h1>You’re on the list.</h1><p class="standfirst">We’ll send a short note when a new workout is ready.</p><p><a href="/workouts/">Read the workout archive</a>.</p></div></section>
+  <EditorialPage eyebrow="Signup received" title="You’re on the list.">
+    <p>We’ll send a short note when a new workout is ready.</p>
+    <p><a href="/workouts/">Read the workout archive</a>.</p>
+  </EditorialPage>
 </BaseLayout>

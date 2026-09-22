@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SignupForm from '../components/SignupForm.astro';
+
+/* The redesign's homepage has no form on it. The signup still exists — it is
+   wired to a Worker, D1, Turnstile and a mail provider — so it moved here and
+   is linked from the footer rather than being deleted along with its
+   backend. */
+---
+
+<BaseLayout
+  title="Email updates | SilverBack Barbell Club"
+  description="A short note when a new SilverBack Barbell Club session is ready."
+  canonicalPath="/updates/"
+>
+  <section class="band band--flush">
+    <div class="shell shell--prose page">
+      <p class="eyebrow page__eyebrow">Optional, no strings attached</p>
+      <h1 class="page__title">Get new workouts by email.</h1>
+      <p class="page__lead">A short note when a new session is ready. No challenges, countdowns, or daily noise.</p>
+      <SignupForm />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-top: 88px;
+    padding-bottom: 96px;
+  }
+
+  .page__eyebrow {
+    margin-bottom: 22px;
+  }
+
+  .page__title {
+    margin-bottom: 24px;
+    font-size: clamp(38px, 5.6vw, 70px);
+    line-height: 1;
+  }
+
+  .page__lead {
+    max-width: 58ch;
+    margin-bottom: 44px;
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--text-body);
+  }
+</style>

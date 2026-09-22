@@ -1,0 +1,150 @@
+---
+import type { Workout } from '../lib/workouts';
+import { formatDuration, formatShortDate, shortTitle } from '../lib/workouts';
+
+interface Props {
+  workout: Workout;
+  /** False when the session shown is the most recent rather than literally today's. */
+  isToday: boolean;
+}
+
+const { workout, isToday } = Astro.props;
+const duration = formatDuration(workout);
+
+/* The handoff's card carries three stats: blocks, minutes, RIR target. The
+   public API has no RIR field, so this renders the two it can source rather
+   than printing a number nobody sent. The grid takes its column count from
+   the stats that exist, so it stays even whether there are two or three. */
+const stats = [
+  { value: String(workout.blocks.length), label: workout.blocks.length === 1 ? 'BLOCK' : 'BLOCKS' },
+  ...(duration ? [{ value: duration.replace(' min', ''), label: 'MINUTES' }] : []),
+];
+---
+
+<a
+  class="card"
+  href={`/workouts/${workout.slug}/`}
+  data-session-card
+  data-session-slug={workout.slug}
+>
+  <div class="card__head">
+    <span class="card__kicker" data-session-kicker>{isToday ? "TODAY'S SESSION" : 'LATEST SESSION'}</span>
+    <span class="card__date" data-session-date>{formatShortDate(workout.date)}</span>
+  </div>
+
+  <h2 class="card__title" data-session-title>{shortTitle(workout.name)}</h2>
+
+  {workout.focus && <p class="card__summary" data-session-summary>{workout.focus}</p>}
+
+  <div class="card__stats hairline" style={`grid-template-columns: repeat(${stats.length}, minmax(0, 1fr))`} data-session-stats>
+    {stats.map((stat) => (
+      <div class="card__stat">
+        <div class="card__stat-value">{stat.value}</div>
+        <div class="card__stat-label">{stat.label}</div>
+      </div>
+    ))}
+  </div>
+
+  <div class="card__foot">
+    <span>Open the session</span><span class="card__arrow" aria-hidden="true">→</span>
+  </div>
+</a>
+
+<style>
+  /* The whole card is one link: a real <a>, so it middle-clicks, keyboard
+     focuses and opens in a new tab like anything else. */
+  .card {
+    display: block;
+    padding: 30px 30px 26px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line-mid);
+    /* The bone top edge is the card's only ornament. */
+    border-top: 3px solid var(--bone);
+    color: var(--text-primary);
+    /* The one shadow in the system. */
+    box-shadow: var(--lift);
+    transition: border-color var(--ease);
+  }
+
+  .card:hover {
+    border-color: var(--bone);
+    color: var(--text-primary);
+  }
+
+  .card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+  }
+
+  .card__kicker {
+    color: var(--bone);
+  }
+
+  .card__date {
+    color: var(--text-muted);
+  }
+
+  .card__title {
+    margin-bottom: 16px;
+    font-family: var(--font-display);
+    font-size: 29px;
+    line-height: 1.08;
+  }
+
+  .card__summary {
+    margin-bottom: 24px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-body-dim);
+  }
+
+  .card__stats {
+    margin-bottom: 24px;
+  }
+
+  /* Cells sit on the panel ground, not the page ground, because the card is
+     the panel colour — otherwise the hairline grid would show a seam. */
+  .card__stat {
+    padding: 14px 12px;
+    background: var(--bg-panel);
+  }
+
+  .card__stat-value {
+    font-family: var(--font-display);
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .card__stat-label {
+    margin-top: 5px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+  }
+
+  .card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--bone);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .card__arrow {
+    font-size: 18px;
+  }
+
+  @media (max-width: 880px) {
+    .card__stats {
+      grid-template-columns: 1fr 1fr !important;
+    }
+  }
+</style>

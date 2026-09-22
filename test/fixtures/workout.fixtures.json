@@ -1,0 +1,510 @@
+{
+  "_comment": "The cases the happy path does not cover, required by Amendment 05 §4. Every workout here is real catalogue content run through the same serializer as the API. \"belted-loaded\" is not published, so only its slug and date are what the publish path WOULD mint — everything below them is real. The empty-blocks case from Amendment 05 was dropped by Amendment 06: a block exists only because a movement references it, so neither an empty blocks array nor an empty movements array can be produced.",
+  "_contract_version": "2026-09-09.5",
+  "cases": [
+    {
+      "case": "focus is null, and three blocks have no prescription",
+      "workout": {
+        "slug": "2026-09-12-belted-loaded",
+        "date": "2026-09-12",
+        "name": "Belted & Loaded",
+        "focus": null,
+        "duration_min": null,
+        "duration_max": null,
+        "blocks": [
+          {
+            "name": "Primary",
+            "prescription": "5 sets",
+            "movements": [
+              {
+                "name": "Belt Squat",
+                "detail": "12 / 10 / 8 / 8 / 6"
+              }
+            ]
+          },
+          {
+            "name": "Leg accessory",
+            "prescription": "3 sets",
+            "movements": [
+              {
+                "name": "Leg Extension",
+                "detail": "12–15"
+              },
+              {
+                "name": "Leg Curl",
+                "detail": "10–12/side"
+              }
+            ]
+          },
+          {
+            "name": "Pair 1",
+            "prescription": null,
+            "movements": [
+              {
+                "name": "Wide-Grip Cable Row",
+                "detail": "10–12"
+              },
+              {
+                "name": "EZ-Bar Reverse Curl",
+                "detail": "10–12"
+              }
+            ]
+          },
+          {
+            "name": "Pair 2",
+            "prescription": null,
+            "movements": [
+              {
+                "name": "Half-Kneeling Single-Arm Lat Pulldown",
+                "detail": "10/side"
+              },
+              {
+                "name": "Bayesian Cable Curl",
+                "detail": "10–12"
+              }
+            ]
+          },
+          {
+            "name": "Pair 3",
+            "prescription": null,
+            "movements": [
+              {
+                "name": "Straight-Arm Pulldown",
+                "detail": "12–15"
+              },
+              {
+                "name": "Cross-Body Hammer Curl",
+                "detail": "10/side"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "movements whose detail is null — a warm-up that is ticked off rather than counted, so there is nothing prescribed to print",
+      "workout": {
+        "slug": "2026-09-12-pull-run-reload",
+        "date": "2026-09-12",
+        "name": "Pull, Run & Reload",
+        "focus": null,
+        "duration_min": null,
+        "duration_max": null,
+        "blocks": [
+          {
+            "name": "Warm-up",
+            "prescription": null,
+            "movements": [
+              {
+                "name": "Landmine Reverse Lunge",
+                "detail": null
+              },
+              {
+                "name": "Glute Bridge",
+                "detail": null
+              },
+              {
+                "name": "Heel-Elevated Narrow Squat",
+                "detail": null
+              },
+              {
+                "name": "Hip Airplanes",
+                "detail": null
+              },
+              {
+                "name": "Tib Raises",
+                "detail": null
+              },
+              {
+                "name": "Anchored Hip-Flexor March",
+                "detail": null
+              }
+            ]
+          },
+          {
+            "name": "Block A",
+            "prescription": "4 sets",
+            "movements": [
+              {
+                "name": "Off-Sided Goblet Squat",
+                "detail": "10/side"
+              },
+              {
+                "name": "Landmine Reverse Lunge",
+                "detail": "10/side"
+              }
+            ]
+          },
+          {
+            "name": "Block B",
+            "prescription": "3 sets",
+            "movements": [
+              {
+                "name": "Romanian Deadlift",
+                "detail": "10"
+              },
+              {
+                "name": "Hamstring Walkout",
+                "detail": "8–10"
+              }
+            ]
+          },
+          {
+            "name": "Block C",
+            "prescription": "3 sets",
+            "movements": [
+              {
+                "name": "Weighted Step-Up",
+                "detail": "10/side"
+              },
+              {
+                "name": "Lateral Lunge",
+                "detail": "10/side"
+              }
+            ]
+          },
+          {
+            "name": "Block D",
+            "prescription": "3 sets",
+            "movements": [
+              {
+                "name": "Off-Sided Goblet Squat",
+                "detail": "12/side"
+              },
+              {
+                "name": "Anchored Hip-Flexor March",
+                "detail": "10/side"
+              }
+            ]
+          },
+          {
+            "name": "Finisher",
+            "prescription": "3 sets",
+            "movements": [
+              {
+                "name": "Kettlebell Front-Rack Squat",
+                "detail": "10"
+              },
+              {
+                "name": "Landmine Reverse Lunge",
+                "detail": "10/side"
+              },
+              {
+                "name": "Wall Sit",
+                "detail": "30s"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "two workouts sharing one date, which is the ordinary result of publishing a batch in one sitting; the cursor breaks the tie on slug",
+      "workout": {
+        "slug": "2026-09-10-pressure-flight-5x5-shoulders-explosive-power",
+        "date": "2026-09-10",
+        "name": "PRESSURE & FLIGHT — 5X5 SHOULDERS + EXPLOSIVE POWER",
+        "focus": "Shoulder strength and delt development with low-rep explosive jumping and jump-rope work.",
+        "duration_min": 60,
+        "duration_max": 75,
+        "blocks": [
+          {
+            "name": "Warm-Up",
+            "prescription": "2 rounds",
+            "movements": [
+              {
+                "name": "Jump Rope",
+                "detail": "60"
+              },
+              {
+                "name": "Band Pull-Apart",
+                "detail": "15"
+              },
+              {
+                "name": "Scap Push-Up",
+                "detail": "8"
+              },
+              {
+                "name": "PVC Pass-Through",
+                "detail": "10"
+              },
+              {
+                "name": "Band Thoracic Extension",
+                "detail": "8"
+              },
+              {
+                "name": "90/90 Hip Flow",
+                "detail": "5/side"
+              }
+            ]
+          },
+          {
+            "name": "Movement Prep",
+            "prescription": "2 rounds",
+            "movements": [
+              {
+                "name": "Strict Shoulder Press",
+                "detail": "8"
+              },
+              {
+                "name": "Scap Push-Up",
+                "detail": "8"
+              },
+              {
+                "name": "Band Pull-Apart",
+                "detail": "12"
+              },
+              {
+                "name": "Band Thoracic Extension",
+                "detail": "8"
+              }
+            ]
+          },
+          {
+            "name": "Rope & Jump Power",
+            "prescription": "4 rounds · Rest 45–60s",
+            "movements": [
+              {
+                "name": "Jump Rope",
+                "detail": "60"
+              },
+              {
+                "name": "Low Box Jump",
+                "detail": "2"
+              },
+              {
+                "name": "Broad Jump",
+                "detail": "2"
+              }
+            ]
+          },
+          {
+            "name": "Primary Shoulder Strength",
+            "prescription": "5 sets · Rest 120–180s",
+            "movements": [
+              {
+                "name": "Strict Shoulder Press",
+                "detail": "5 · 2 RIR"
+              }
+            ]
+          },
+          {
+            "name": "Lateral Delt",
+            "prescription": "3 sets · Rest 60s",
+            "movements": [
+              {
+                "name": "Dumbbell Lateral Raise",
+                "detail": "10–12"
+              }
+            ]
+          },
+          {
+            "name": "Shoulder Strength Accessory",
+            "prescription": "3 sets · Rest 60–75s",
+            "movements": [
+              {
+                "name": "Dumbbell Upright Row",
+                "detail": "8–10"
+              }
+            ]
+          },
+          {
+            "name": "Shoulder Volume",
+            "prescription": "3 sets · Rest 60s",
+            "movements": [
+              {
+                "name": "Dumbbell Lateral Raise",
+                "detail": "12–15"
+              },
+              {
+                "name": "Dumbbell Reverse Fly",
+                "detail": "12–15"
+              }
+            ]
+          },
+          {
+            "name": "Warm-Down & Mobility",
+            "prescription": "2 rounds",
+            "movements": [
+              {
+                "name": "Cross-Body Shoulder Stretch",
+                "detail": "30s/side"
+              },
+              {
+                "name": "Band Thoracic Extension",
+                "detail": "8"
+              },
+              {
+                "name": "PVC Pass-Through",
+                "detail": "8"
+              },
+              {
+                "name": "90/90 Hip Flow",
+                "detail": "5/side"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "the second of that same-date pair",
+      "workout": {
+        "slug": "2026-09-10-hinge-haul-glutes-back",
+        "date": "2026-09-10",
+        "name": "HINGE & HAUL — GLUTES + BACK",
+        "focus": "Glute strength, posterior-chain control, heavy rowing strength, and upper-back volume.",
+        "duration_min": 60,
+        "duration_max": 75,
+        "blocks": [
+          {
+            "name": "Warm-Up",
+            "prescription": "2 rounds",
+            "movements": [
+              {
+                "name": "Jump Rope",
+                "detail": "60"
+              },
+              {
+                "name": "Glute Bridge",
+                "detail": "12"
+              },
+              {
+                "name": "90/90 Hip Flow",
+                "detail": "5/side"
+              },
+              {
+                "name": "Band Pull-Apart",
+                "detail": "15"
+              },
+              {
+                "name": "Band Thoracic Extension",
+                "detail": "8"
+              },
+              {
+                "name": "Hamstring Walkout",
+                "detail": "6"
+              }
+            ]
+          },
+          {
+            "name": "Movement Prep",
+            "prescription": "2 rounds",
+            "movements": [
+              {
+                "name": "Bodyweight Hip Thrust",
+                "detail": "10"
+              },
+              {
+                "name": "Frog Pump",
+                "detail": "15"
+              },
+              {
+                "name": "Seated DB Good Morning",
+                "detail": "8"
+              },
+              {
+                "name": "Scap Pull-Up",
+                "detail": "8"
+              }
+            ]
+          },
+          {
+            "name": "Explosive Prep",
+            "prescription": "4 rounds · Rest 45–60s",
+            "movements": [
+              {
+                "name": "Kettlebell Swing",
+                "detail": "8"
+              },
+              {
+                "name": "Broad Jump",
+                "detail": "2"
+              }
+            ]
+          },
+          {
+            "name": "Primary Glute Strength",
+            "prescription": "5 sets · Rest 90–120s",
+            "movements": [
+              {
+                "name": "Barbell Hip Thrust",
+                "detail": "6 · 2 RIR"
+              }
+            ]
+          },
+          {
+            "name": "Primary Back Strength",
+            "prescription": "5 sets · Rest 90–120s",
+            "movements": [
+              {
+                "name": "Trap Bar Bent-Over Row",
+                "detail": "6–8 · 2 RIR"
+              }
+            ]
+          },
+          {
+            "name": "Glute Accessory",
+            "prescription": "3 sets · Rest 60–75s",
+            "movements": [
+              {
+                "name": "Cable Pull-Through",
+                "detail": "10–12"
+              }
+            ]
+          },
+          {
+            "name": "Back Accessory Pair",
+            "prescription": "3 sets · Rest 60s",
+            "movements": [
+              {
+                "name": "Straight-Arm Pulldown",
+                "detail": "10–12"
+              },
+              {
+                "name": "Dumbbell Reverse Fly",
+                "detail": "12–15"
+              }
+            ]
+          },
+          {
+            "name": "Glute Volume",
+            "prescription": "3 sets · Rest 45–60s",
+            "movements": [
+              {
+                "name": "Hip Abductor Machine",
+                "detail": "15–20"
+              }
+            ]
+          },
+          {
+            "name": "Warm-Down & Mobility",
+            "prescription": "2 rounds",
+            "movements": [
+              {
+                "name": "Figure-Four Glute Stretch",
+                "detail": "30s/side"
+              },
+              {
+                "name": "90/90 Hip Flow",
+                "detail": "5/side"
+              },
+              {
+                "name": "Hamstring Stretch",
+                "detail": "30s/side"
+              },
+              {
+                "name": "Dead Hang",
+                "detail": "30s"
+              },
+              {
+                "name": "Band Thoracic Extension",
+                "detail": "8"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

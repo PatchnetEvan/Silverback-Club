@@ -1,14 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialPage from '../components/EditorialPage.astro';
 ---
 
 <BaseLayout title="Page not found | SilverBack Barbell Club" description="This page is not in the training plan." canonicalPath="/404/">
-  <section class="page-section">
-    <div class="site-shell">
-      <p class="eyebrow">404 · Nothing here</p>
-      <h1>This one is not in the plan.</h1>
-      <p class="standfirst">The page may have moved, or the address may be off by a rep.</p>
-      <p><a href="/workouts/">Return to the workout archive</a>.</p>
-    </div>
-  </section>
+  <EditorialPage eyebrow="404 · Nothing here" title="This one is not in the plan.">
+    <p>The page may have moved, or the address may be off by a rep.</p>
+    <p><a href="/workouts/">Return to the workout archive</a>.</p>
+  </EditorialPage>
 </BaseLayout>

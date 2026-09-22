@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import EditorialPage from '../../components/EditorialPage.astro';
 ---
 
 <BaseLayout title="Signup unavailable | SilverBack Barbell Club" description="The signup could not be completed right now." canonicalPath="/subscribe/unavailable/">
-  <section class="page-section"><div class="site-shell"><p class="eyebrow">Try again later</p><h1>The list is unavailable right now.</h1><p class="standfirst">Your submission was not completed. Please try again in a little while.</p><p><a href="/#updates">Return to the signup form</a>.</p></div></section>
+  <EditorialPage eyebrow="Try again later" title="The list is unavailable right now.">
+    <p>Your submission was not completed. Please try again in a little while.</p>
+    <p><a href="/updates/">Return to the signup form</a>.</p>
+  </EditorialPage>
 </BaseLayout>

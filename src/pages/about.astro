@@ -1,19 +1,177 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { media } from '../lib/media';
+import { getTodayHref } from '../lib/workouts';
+
+const todayHref = await getTodayHref();
+
+/* Sentence case on purpose — the About headings are the one place this design
+   steps out of Anton's all-caps register. */
+const principles = [
+  {
+    title: 'Reps in reserve, always',
+    body: 'Every loaded set is written with a reps-in-reserve target rather than a percentage or a rep-out. You finish the session knowing you could have done more, which is exactly why you will still be training next month.',
+  },
+  {
+    title: 'Mobility inside the session',
+    body: 'Hips, ankles, and thoracic spine are trained as part of the work, not appended as a stretch at the end that nobody does. Range you cannot load is range you will lose.',
+  },
+  {
+    title: 'Planned deloads',
+    body: 'Easy weeks are scheduled before you need them, not improvised after something hurts. Progress over a decade looks like a line, not a sawtooth.',
+  },
+  {
+    title: 'Nothing complicated',
+    body: 'Barbells, dumbbells, a rack, and a small number of movements trained properly. Novelty is not a training stimulus.',
+  },
+];
 ---
 
-<BaseLayout title="About | SilverBack Barbell Club" description="Training for adults who want strength, resilience, and longevity without fitness-industry noise." canonicalPath="/about/">
-  <section class="page-section">
-    <div class="site-shell">
-      <p class="eyebrow">What the club is</p>
-      <h1>Training that still makes sense years from now.</h1>
-      <div class="prose">
-        <p>SilverBack Barbell Club is for adults who have trained long enough to know that consistency matters more than spectacle. The sessions build useful strength, joint confidence, balance, power, and work capacity without turning every day into a test.</p>
-        <h2>Who it is for</h2>
-        <p>People who want to train hard and keep training. Experience helps, but the work is written to scale to the person in front of it. Readiness, range, and load are decisions made in the gym.</p>
-        <h2>How we train</h2>
-        <p>Every session starts by preparing the positions it asks you to use and ends with a deliberate warm-down. Between those points, the structure follows the day’s objective. Some days are heavy. Some are athletic. Some are steady. None need novelty for novelty’s sake.</p>
+<BaseLayout
+  title="The Method | SilverBack Barbell Club"
+  description="Training for lifters who intend to still be under a bar in their sixties and seventies."
+  canonicalPath="/about/"
+>
+  <section class="band">
+    <div class="shell shell--prose head">
+      <p class="eyebrow head__eyebrow">The method</p>
+      <h1 class="head__title">We train for the next twenty years, not the next twelve weeks.</h1>
+      <p class="head__lead">SilverBack Barbell Club exists for lifters who intend to still be under a bar in their sixties and seventies. That changes what a good workout looks like.</p>
+    </div>
+  </section>
+
+  <section class="band band--panel">
+    <div class="shell">
+      <div class="band-photo">
+        {media.about.src ? (
+          <img src={media.about.src} alt={media.about.alt} width={media.about.width} height={media.about.height} loading="lazy" />
+        ) : (
+          <div class="band-photo__placeholder"></div>
+        )}
       </div>
     </div>
   </section>
+
+  <section class="band band--panel">
+    <div class="shell shell--prose principles">
+      {principles.map((principle, index) => (
+        <div class="principle">
+          <span class="principle__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <div>
+            <h2 class="principle__title">{principle.title}</h2>
+            <p class="principle__body">{principle.body}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="band band--flush">
+    <div class="shell shell--prose cta">
+      <h2 class="cta__title">Today's session is already written.</h2>
+      <a class="btn btn--primary" href={todayHref}>
+        Start today's session <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .head {
+    padding-top: 88px;
+    padding-bottom: 72px;
+  }
+
+  .head__eyebrow {
+    margin-bottom: 22px;
+    letter-spacing: 0.22em;
+  }
+
+  .head__title {
+    margin-bottom: 28px;
+    font-size: clamp(38px, 5.6vw, 70px);
+    line-height: 1;
+  }
+
+  .head__lead {
+    max-width: 62ch;
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--text-body);
+  }
+
+  /* Full-bleed within the shell: the negative margin cancels the gutter so
+     the photograph runs edge to edge on wide screens. */
+  .band-photo {
+    height: 420px;
+    margin-inline: calc(var(--gutter) * -1);
+  }
+
+  .band-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .band-photo__placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-base);
+    border-block: 1px solid var(--line);
+  }
+
+  .principles {
+    display: flex;
+    flex-direction: column;
+    padding-block: 72px;
+  }
+
+  .principle {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    padding: 30px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Decorative, and the only use of --text-faint in the system. It is far too
+     dim to be read as text, which is why it is aria-hidden and why the
+     headings below carry the ordering for anyone who cannot see it. */
+  .principle__num {
+    font-family: var(--font-display);
+    font-size: 36px;
+    line-height: 0.9;
+    color: var(--text-faint);
+  }
+
+  .principle__title {
+    margin-bottom: 12px;
+    font-size: 24px;
+  }
+
+  .principle__body {
+    max-width: 60ch;
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: var(--text-body-dim);
+  }
+
+  .cta {
+    padding: 80px var(--gutter) 100px;
+    text-align: center;
+  }
+
+  .cta__title {
+    margin-bottom: 26px;
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.05;
+  }
+
+  @media (max-width: 620px) {
+    .principle {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+  }
+</style>

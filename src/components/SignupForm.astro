@@ -24,23 +24,99 @@ if (siteKey && !ready) {
 ---
 
 {ready ? (
-  <section class="signup" aria-labelledby="signup-title">
-    <p class="eyebrow">Optional, no strings attached</p>
-    <h2 id="signup-title">Get new workouts by email.</h2>
-    <p class="prose">A short note when a new session is ready. No challenges, countdowns, or daily noise.</p>
-    <form action="/api/subscribe" method="post">
-      <div class="signup__fields">
-        <label>First name<input name="first_name" autocomplete="given-name" maxlength="80" required /></label>
-        <label>Last name<input name="last_name" autocomplete="family-name" maxlength="80" required /></label>
-        <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required /></label>
-      </div>
-      <input type="hidden" name="source" value="homepage" />
-      <div class="signup__actions">
-        <div class="cf-turnstile" data-sitekey={siteKey} data-action="subscribe"></div>
-        <button type="submit">Send me new workouts</button>
-      </div>
-      <p class="form-note">Completely optional. Unsubscribe whenever you like.</p>
-    </form>
+  <form class="signup" action="/api/subscribe" method="post">
+    <div class="signup__fields">
+      <label class="field">
+        <span class="field__label">First name</span>
+        <input class="field__input" name="first_name" autocomplete="given-name" maxlength="80" required />
+      </label>
+      <label class="field">
+        <span class="field__label">Last name</span>
+        <input class="field__input" name="last_name" autocomplete="family-name" maxlength="80" required />
+      </label>
+      <label class="field">
+        <span class="field__label">Email</span>
+        <input class="field__input" type="email" name="email" autocomplete="email" maxlength="254" required />
+      </label>
+    </div>
+    {/* Identifies where a subscriber came from. The form moved off the
+        homepage in the September 2026 redesign, so this says "updates" —
+        anything else would mislabel every row written from here. */}
+    <input type="hidden" name="source" value="updates" />
+    <div class="signup__actions">
+      <div class="cf-turnstile" data-sitekey={siteKey} data-action="subscribe"></div>
+      <button class="btn btn--primary" type="submit">Send me new workouts</button>
+    </div>
+    <p class="signup__note">Completely optional. Unsubscribe whenever you like.</p>
     <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  </section>
-) : null}
+  </form>
+) : (
+  <p class="signup__offline">Email updates are not switched on yet. The archive is always here in the meantime.</p>
+)}
+
+<style>
+  .signup {
+    max-width: 640px;
+  }
+
+  .signup__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 26px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field__label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* Square, hairline-bordered, on the panel ground — the same vocabulary as
+     the rest of the site. 16px so it is never zoomed into on iOS, and because
+     the audience skews older and the handoff forbids going smaller. */
+  .field__input {
+    padding: 14px 16px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line-mid);
+    border-radius: 2px;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    transition: border-color var(--ease);
+  }
+
+  .field__input:hover {
+    border-color: var(--line-strong);
+  }
+
+  .field__input:focus-visible {
+    border-color: var(--bone);
+  }
+
+  .signup__actions {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .signup__note {
+    margin-top: 18px;
+    font-size: 15px;
+    color: var(--text-body-dim);
+  }
+
+  .signup__offline {
+    font-size: 17px;
+    color: var(--text-body-dim);
+  }
+</style>

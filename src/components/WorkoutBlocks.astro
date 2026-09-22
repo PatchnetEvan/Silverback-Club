@@ -1,0 +1,105 @@
+---
+import type { Workout } from '../lib/workouts';
+import { blockNumber } from '../lib/workouts';
+
+interface Props {
+  workout: Workout;
+}
+
+const { workout } = Astro.props;
+---
+
+<div data-workout-blocks>
+  {workout.blocks.map((block, index) => (
+    <section class="block">
+      <div class="block__head">
+        <span class="block__num">{blockNumber(index)}</span>
+        {block.name && <h2 class="block__name">{block.name.toUpperCase()}</h2>}
+        {block.prescription && <span class="block__scheme">{block.prescription}</span>}
+      </div>
+
+      {block.movements.length > 0 && (
+        <ul class="movements">
+          {block.movements.map((movement) => (
+            <li class="movements__row">
+              <span class="movements__name">{movement.name}</span>
+              {/* Prescriptions are nullable; a movement with none renders as
+                  just its name rather than an empty right-hand cell. */}
+              {movement.detail && <span class="movements__detail">{movement.detail}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  ))}
+</div>
+
+<style>
+  .block {
+    padding: 34px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .block__head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .block__num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--bone);
+  }
+
+  .block__name {
+    font-size: 26px;
+  }
+
+  .block__scheme {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  /* A hairline stack rather than a bordered list: one line colour behind,
+     opaque rows on top, so adjacent rows never double their dividers. This
+     grid uses the darker line — it sits inside a block, not between
+     sections. */
+  .movements {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--line-dark);
+    border: 1px solid var(--line-dark);
+  }
+
+  .movements__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 18px;
+    background: var(--bg-row);
+  }
+
+  .movements__name {
+    font-size: 16px;
+    color: var(--text-list);
+  }
+
+  .movements__detail {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    color: var(--bone);
+    white-space: nowrap;
+  }
+</style>

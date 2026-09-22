@@ -6,6 +6,58 @@ Read [`DOC/02-HANDOFF-silverback-site.md`](DOC/02-HANDOFF-silverback-site.md) be
 
 The canonical cross-repository API fixture is `test/fixtures/workout.example.json`. Track A owns that file; this repository consumes it unchanged and tests against its contract version. Amendment 05 requires a `2026-09-09.3` fixture set; Track B supports that nullability now and will replace the current byte-identical `.2` copy when Track A publishes the generated set.
 
+## Redesign (September 2026)
+
+The site implements the four-screen redesign in
+[`DOC/Silverback Barbell redesign/`](DOC/Silverback%20Barbell%20redesign/). Colors,
+type and spacing are literal from that handoff; the prototype's `<image-slot>`
+component and its `data-r` responsive attributes are prototype mechanisms and
+were not ported.
+
+Deviations from the handoff, all deliberate:
+
+- **Routes.** The handoff names the detail route `/workout/[slug]`. This site
+  keeps `/workouts/[slug]/` — it is what the WordPress redirect inventory in
+  `DOC/08-WORDPRESS-URL-INVENTORY.md` already points at.
+- **Three fields are missing, not faked.** The redesign's data shape wants
+  `tag`, `rirTarget` and `phase`. The public API sends none of them and its
+  acceptance test asserts the key list exactly
+  (`DOC/01-HANDOFF-321-public-api.md` §5). So the archive's filter chip row is
+  not built, and the RIR stat and phase label are absent. See below.
+- **Signup form.** The redesign has no form on any of its four screens. The
+  form still exists at `/updates/`, linked from the footer, because deleting it
+  would strand the Worker, D1 table, Turnstile config and mail provider behind
+  it.
+- **Single theme.** The light/dark toggle is gone. The handoff's palette is
+  dark-only and states that contrast carries the meaning colour usually would;
+  there is no light counterpart specified.
+- **Forward navigation.** The workout page's designed footer has one secondary
+  button, "Previous session". A "Next session" button is kept beside it so a
+  reader walking backwards through the archive can come back.
+- **Photography.** None was supplied. The three slots are declared in
+  `src/lib/media.ts` with `src: null` and render as the designed dark grounds;
+  set `src` and real `alt` text when photos arrive. Art direction agreed with
+  the client is equipment and gym shots, no people.
+- **Fonts** are self-hosted in `public/fonts/` — see the header comment in
+  `src/styles/fonts.css` before regenerating them.
+
+### Blocked on Track A
+
+These three fields would need to be added to the public workout payload before
+the corresponding design elements can be built. None can be derived honestly
+from what the API sends today:
+
+| Field | Type | Drives |
+|---|---|---|
+| `tag` | `'LOWER' \| 'PUSH' \| 'PULL' \| 'CONDITIONING' \| 'MOBILITY'` | The archive filter chips, and a tag column in each archive row |
+| `rir_target` | integer, nullable | The third stat on the homepage session card, and the meta row on the workout page |
+| `phase` | string, nullable | The phase label beside the date on the workout page ("DELOAD WEEK") |
+
+Inferring `tag` from workout or movement names was considered and rejected: it
+would put the training taxonomy in the website rather than in 3-2-1 Log, and
+mislabel sessions silently. This is the same reasoning Track A applied when it
+dropped the block-level `notes` field.
+
 ## Local development
 
 Track A's public API must be available for a normal build. While that dependency is unfinished, the checked-in fixture can be enabled explicitly:

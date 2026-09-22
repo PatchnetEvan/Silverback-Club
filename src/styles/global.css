@@ -1,10 +1,60 @@
-@import '../../DOC/03-design-tokens.css';
+@import './fonts.css';
 
-/* The Google Fonts request lives in BaseLayout's <head> as a real <link>,
-   with preconnect. As an @import here it was invisible to the preload scanner
-   until this stylesheet had downloaded and parsed, which put the font files
-   three serial hops from the HTML. Same fonts, same weights, discovered
-   immediately. */
+/* SilverBack Barbell Club — redesign, September 2026.
+   Values here are literal from DOC/Silverback Barbell redesign/.
+
+   The palette is deliberately monochrome: graphite grounds, one warm bone
+   accent, no chroma anywhere. That means contrast and focus carry all the
+   meaning colour usually would, so nothing in here may be dimmed "for taste" —
+   every text token below is AA or better on its own ground and the handoff
+   forbids introducing a dimmer one. */
+
+:root {
+  /* Grounds */
+  --bg-base: #161718;
+  --bg-deep: #0e0f10;
+  --bg-panel: #121314;
+  --bg-row: #1a1b1c;
+  --bg-hover: #1c1d1f;
+
+  /* Lines. Four weights, used strictly: hairline-dark only inside block
+     tables, hairline for every section rule, mid for card edges and inactive
+     chips, strong for the secondary button outline. */
+  --line-dark: #232527;
+  --line: #2b2d2f;
+  --line-mid: #3a3c3f;
+  --line-strong: #454749;
+
+  /* Text. Ratios on --bg-base: primary 15.4:1, body 9.4:1, body-dim 7.3:1,
+     muted 5.0:1. --text-faint is NOT a text colour — it is the oversized
+     ghost numeral on the About page and nothing else. */
+  --text-faint: #3e4144;
+  --text-muted: #8c8f93;
+  --text-body-dim: #a7aaae;
+  --text-body: #bcbfc3;
+  --text-nav: #c6c9cd;
+  --text-strong: #d2d5d9;
+  --text-list: #e1e4e8;
+  --text-primary: #edeff1;
+
+  /* The accent. One colour, doing every job that colour does here. */
+  --bone: #e4e1d6;
+  --bone-hover: #ffffff;
+  --ink-on-bone: #121314;
+
+  --font-display: Anton, 'Arial Narrow', sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --shell: 1240px;
+  --shell-article: 1100px;
+  --shell-prose: 1000px;
+  --gutter: 28px;
+
+  /* The only shadow in the system. */
+  --lift: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --ease: 120ms ease-out;
+}
 
 *,
 *::before,
@@ -13,421 +63,351 @@
 }
 
 html {
-  background: var(--paper);
-  color: var(--ink);
-  color-scheme: light dark;
-  font-family: 'Source Sans 3', sans-serif;
-  font-size: 100%;
+  background: var(--bg-deep);
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-width: 20rem;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 1.08rem;
-  line-height: 1.58;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-a {
-  color: var(--olive);
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.18em;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-a:hover {
-  color: var(--olive-lift);
-}
-
-:focus-visible {
-  outline: 2px solid var(--rust);
-  outline-offset: 4px;
-}
-
-::selection {
-  background: var(--olive);
-  color: var(--paper);
-}
-
-h1,
-h2,
-h3,
-p {
-  margin-block-start: 0;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 h1,
 h2,
 h3 {
-  font-family: 'Zilla Slab', serif;
-  line-height: 1.05;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
   text-wrap: balance;
 }
 
-h1 {
-  max-width: 18ch;
-  margin-bottom: 1rem;
-  font-size: clamp(2.4rem, 8vw, 3.9rem);
-  letter-spacing: -0.025em;
+p {
+  margin: 0;
+  text-wrap: pretty;
 }
 
-h2 {
-  font-size: clamp(1.72rem, 4vw, 2.4rem);
-}
-
-h3 {
-  font-size: 1.5rem;
-}
-
-.site-shell {
-  width: min(100% - 2rem, 72rem);
-  margin-inline: auto;
-}
-
-.site-header {
-  border-bottom: 1px solid var(--rule);
-}
-
-.site-header__inner {
-  display: flex;
-  gap: 1.25rem;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 5rem;
-}
-
-.wordmark {
-  color: var(--ink);
-  font-family: 'Zilla Slab', serif;
-  font-size: 1.08rem;
-  font-weight: 700;
+a {
+  color: var(--bone);
   text-decoration: none;
+  transition: color var(--ease), border-color var(--ease), background-color var(--ease);
 }
 
-.site-nav {
-  display: flex;
-  gap: clamp(0.75rem, 3vw, 1.5rem);
-  align-items: center;
+a:hover {
+  color: var(--bone-hover);
 }
 
-.site-nav a {
-  color: var(--ink-soft);
-  font-size: 0.85rem;
+/* Focus states were not part of the handoff's visual design, and the handoff
+   says so explicitly and then requires them anyway. On a monochrome palette a
+   focus ring is the only thing distinguishing keyboard position, so it is
+   loud on purpose and never removed. */
+:focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--bone);
+  color: var(--bg-deep);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--bone);
+  color: var(--ink-on-bone);
+  font-size: 14px;
   font-weight: 600;
-  text-decoration: none;
+  transform: translateY(-200%);
 }
 
-.site-nav a[aria-current='page'] {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--olive);
-  text-underline-offset: 0.4em;
+.skip-link:focus {
+  color: var(--ink-on-bone);
+  transform: translateY(0);
 }
 
-.theme-controls {
-  display: flex;
-  gap: 0;
-  padding: 0;
-  border: 1px solid var(--rule);
-}
-
-.theme-controls button {
-  padding: 0.4rem 0.52rem;
-  border: 0;
-  border-left: 1px solid var(--rule);
-  background: transparent;
-  color: var(--ink-soft);
-  cursor: pointer;
-  font: 500 0.66rem/1 'IBM Plex Mono', monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.theme-controls button:first-child {
-  border-left: 0;
-}
-
-.theme-controls button[aria-pressed='true'] {
-  background: var(--olive);
-  color: var(--paper);
-}
-
-main {
-  min-height: calc(100vh - 12rem);
-}
-
-.page-section {
-  padding-block: clamp(3rem, 7vw, 6rem);
-}
-
-.page-section + .page-section {
-  border-top: 1px solid var(--rule);
-}
-
-.eyebrow,
-.mono {
-  font-family: 'IBM Plex Mono', monospace;
-  font-variant-numeric: tabular-nums;
-}
-
-.eyebrow {
-  margin-bottom: 1rem;
-  color: var(--ink-soft);
-  font-size: 0.66rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.standfirst {
-  max-width: 52ch;
-  margin-bottom: 2.5rem;
-  color: var(--ink-soft);
-  font-size: 1.5rem;
-  line-height: 1.38;
-}
-
-.prose {
-  max-width: 68ch;
-}
-
-.prose p + p {
-  margin-top: 1.2em;
-}
-
-.section-heading {
-  display: flex;
-  gap: 1rem;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 2rem;
-}
-
-.section-heading h2 {
-  margin: 0;
-}
-
-.workout {
-  max-width: 68rem;
-}
-
-.workout__blocks {
-  margin: 2.5rem 0 0;
-  border-top: 1px solid var(--rule);
-}
-
-.workout-block {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.8rem 2rem;
-  padding-block: 1.5rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.workout-block h2,
-.workout-block h3 {
-  margin: 0;
-  font-family: 'Source Sans 3', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
-}
-
-.workout-block__prescription {
-  margin: 0;
-  color: var(--ink-soft);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
-  font-variant-numeric: tabular-nums;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
-.movement-list {
-  grid-column: 1 / -1;
-  margin: 0.4rem 0 0;
-  padding: 0;
-  list-style: none;
+/* ---- Layout ---------------------------------------------------------- */
+
+.shell {
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
 }
 
-.movement-list li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(7rem, auto);
-  gap: 1rem;
-  padding-block: 0.55rem;
-  border-top: 1px solid var(--rule-soft);
+.shell--article {
+  max-width: var(--shell-article);
 }
 
-.movement-list__detail {
-  color: var(--ink-soft);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.85rem;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
+.shell--prose {
+  max-width: var(--shell-prose);
 }
 
-.movement-list__single {
-  grid-template-columns: 1fr;
+/* Sections alternate base/panel and are separated by a single hairline —
+   there are no rounded cards anywhere in this design to do that job. */
+.band {
+  border-bottom: 1px solid var(--line);
 }
 
-.workout__credit {
-  margin-top: 1.5rem;
-  color: var(--ink-soft);
-  font-size: 0.85rem;
+.band--panel {
+  background: var(--bg-panel);
 }
 
-.workout-nav {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin-top: 4rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--rule);
+.band--flush {
+  border-bottom: none;
 }
 
-.workout-nav a:last-child {
-  text-align: right;
+.band__inner {
+  padding-block: 72px;
 }
 
-.archive-month + .archive-month {
-  margin-top: 3.5rem;
+/* ---- Type primitives ------------------------------------------------- */
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  color: var(--bone);
+  text-transform: uppercase;
 }
 
-.archive-month h2 {
-  padding-bottom: 0.8rem;
-  border-bottom: 1px solid var(--rule);
-  font-size: 1.08rem;
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
 }
 
-.archive-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.lead {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--text-body);
 }
 
-.archive-list li {
-  display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr) auto;
-  gap: 1rem;
+.section-head {
+  display: flex;
   align-items: baseline;
-  padding-block: 1rem;
-  border-bottom: 1px solid var(--rule-soft);
-}
-
-.archive-list time,
-.archive-list__minutes {
-  color: var(--ink-soft);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.archive-list a {
-  color: var(--ink);
-  font-family: 'Zilla Slab', serif;
-  font-size: 1.08rem;
-  font-weight: 700;
-}
-
-.signup {
-  max-width: 68rem;
-  padding: clamp(1.25rem, 4vw, 2rem);
-  background: var(--surface);
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-
-.signup__fields {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-input {
-  width: 100%;
-  margin-top: 0.35rem;
-  padding: 0.75rem;
-  border: 1px solid var(--rule);
-  border-radius: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: inherit;
-}
-
-.signup__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
-  align-items: center;
-  margin-top: 1.25rem;
-}
-
-button[type='submit'] {
-  padding: 0.8rem 1.15rem;
-  border: 1px solid var(--rust);
-  border-radius: 0;
-  background: var(--rust);
-  color: var(--surface);
-  cursor: pointer;
-  font: 600 0.85rem/1 'Source Sans 3', sans-serif;
-}
-
-.form-note {
-  max-width: 52ch;
-  margin: 0.8rem 0 0;
-  color: var(--ink-soft);
-  font-size: 0.85rem;
-}
-
-.site-footer {
-  padding-block: 2rem;
-  border-top: 1px solid var(--rule);
-  color: var(--ink-soft);
-  font-size: 0.72rem;
-}
-
-.site-footer__inner {
-  display: flex;
-  gap: 1rem;
   justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
 }
 
-@media (max-width: 48rem) {
-  .site-header__inner {
-    flex-wrap: wrap;
-    padding-block: 1rem;
+.section-head h2 {
+  font-size: 32px;
+}
+
+.section-link {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--bone);
+}
+
+/* ---- Buttons --------------------------------------------------------- */
+
+/* 2px is the only radius in the system, on buttons and chips. Everything
+   else is square, deliberately. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+
+.btn--primary {
+  padding: 18px 30px;
+  background: var(--bone);
+  color: var(--ink-on-bone);
+}
+
+.btn--primary:hover {
+  background: var(--bone-hover);
+  color: var(--ink-on-bone);
+}
+
+.btn--ghost {
+  padding: 18px 26px;
+  border-color: var(--line-strong);
+  color: var(--text-strong);
+  font-weight: 500;
+}
+
+.btn--ghost:hover {
+  border-color: var(--bone);
+  color: var(--text-primary);
+}
+
+.btn__arrow {
+  font-size: 18px;
+}
+
+/* ---- Hairline grids -------------------------------------------------- */
+
+/* The "tables" in this design are grids whose 1px gaps show a line colour
+   through from behind, with opaque cells on top. One rule, no doubled
+   borders at the seams, and it collapses cleanly at any column count. */
+.hairline {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.hairline > * {
+  background: var(--bg-base);
+}
+
+/* ---- Session rows ---------------------------------------------------- */
+
+.row-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: grid;
+  align-items: center;
+  gap: 24px;
+  color: var(--text-list);
+  transition: background-color var(--ease);
+}
+
+.row:hover {
+  background: var(--bg-hover);
+  color: var(--text-list);
+}
+
+.row__date {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.row__title {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-list);
+}
+
+.row__meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Recent sessions: date / title / duration, divided by top hairlines. */
+.row--recent {
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  padding: 20px 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* Archive: date / title / tag / duration, divided by bottom hairlines. */
+.row--archive {
+  grid-template-columns: 130px minmax(0, 1fr) 90px;
+  padding: 22px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.row--archive .row__title {
+  font-size: 17.5px;
+}
+
+.row--archive .row__meta {
+  text-align: right;
+}
+
+/* Below 880px the title drops to its own full-width line under the date, so
+   long session names stop being squeezed into a column that cannot hold
+   them. */
+@media (max-width: 880px) {
+  .row--recent,
+  .row--archive {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 16px;
   }
 
-  .site-nav {
-    order: 3;
-    width: 100%;
-    border-top: 1px solid var(--rule-soft);
-    padding-top: 0.8rem;
+  .row--recent .row__title,
+  .row--archive .row__title {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
-  .workout-block,
-  .archive-list li,
-  .signup__fields {
-    grid-template-columns: 1fr;
-  }
-
-  .workout-block__prescription,
-  .movement-list,
-  .movement-list li {
-    grid-template-columns: 1fr;
-  }
-
-  .movement-list__detail {
+  .row--archive .row__meta {
     text-align: left;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+/* ---- Prose ----------------------------------------------------------- */
+
+.prose {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-body);
+  max-width: 68ch;
+}
+
+.prose > * + * {
+  margin-top: 20px;
+}
+
+.prose h2 {
+  margin-top: 38px;
+  font-size: 26px;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
 }

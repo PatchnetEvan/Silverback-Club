@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getAllWorkouts } from '../lib/workouts';
 
-const staticPaths = ['/', '/workouts/', '/about/', '/app/'];
+const staticPaths = ['/', '/workouts/', '/about/', '/app/', '/updates/'];
 const escapeXml = (value: string) => value.replace(/[<>&'\"]/g, (character) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[character] ?? character);
 
 export const GET: APIRoute = async ({ site }) => {
