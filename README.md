@@ -4,7 +4,7 @@ Astro static site deployed through Cloudflare Workers static assets, with a Work
 
 Read [`DOC/02-HANDOFF-silverback-site.md`](DOC/02-HANDOFF-silverback-site.md) before changing Track B scope or behavior. The canonical cross-repository documentation lives in the sibling checkout at `../threetwone-pro/docs/silverback/`.
 
-The canonical cross-repository API fixture is `test/fixtures/workout.example.json`. Track A owns that file; this repository consumes it unchanged and tests against its contract version. Amendment 05 requires a `2026-09-09.3` fixture set; Track B supports that nullability now and will replace the current byte-identical `.2` copy when Track A publishes the generated set.
+The canonical cross-repository API fixture is `test/fixtures/workout.example.json`. Track A owns that file; this repository consumes it unchanged and tests against its contract version. Amendment 05 asked for a generated fixture set; Track A published it at `2026-09-09.5`, and both files are in place — `workout.example.json` for the happy path and `workout.fixtures.json` for the edge cases it asked to be covered: a null `focus`, null block `prescription`s, null movement `detail`, and two workouts sharing one date.
 
 ## Redesign (September 2026)
 
@@ -84,3 +84,8 @@ The notification sender domain must be verified with the selected email provider
 - Re-run the WordPress URL inventory immediately before cutover and replace broad workout redirects with exact matches when equivalent public workouts exist.
 - Create Cloudflare resources, set secrets, deploy a preview, and collect the evidence listed in the Track B handoff.
 - Keep DreamHost untouched for one week after DNS cutover.
+- Supply the three photographs the redesign specifies and wire them up in
+  `src/lib/media.ts`. Until then those slots render as plain dark panels, which is
+  a deliberate holding state rather than a finished one. Art direction agreed with
+  the client is equipment and gym shots, no people; the About and "who this is
+  for" images need real `alt` text, the hero stays `alt=""`.
