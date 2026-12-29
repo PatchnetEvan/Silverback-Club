@@ -486,3 +486,8 @@ button[type='submit'] {
   font-size: 0.85rem;
   font-weight: 600;
 }
+
+/* The signup form is omitted until Turnstile is configured. Without it this section is an empty band. */
+#updates:not(:has(form)) {
+  display: none;
+}
