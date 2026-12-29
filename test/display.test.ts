@@ -37,6 +37,7 @@ describe('built pages', () => {
     for (const page of pages) {
       const html = readFileSync(`dist/${page}`, 'utf8');
       expect(html, page).not.toContain('3-2-1 Log');
+      expect(html, page).toContain('href="https://threetwone.com/"');
       expect(html, page).toContain('property="og:image" content="https://silverbackbarbell.com/share.png"');
     }
   });
