@@ -2,6 +2,8 @@
 
 Astro static site deployed through Cloudflare Workers static assets, with a Worker route for D1-backed email signup.
 
+The training app is called Pro 321 on the site (older documents say 3-2-1 Log). `src/lib/display.ts` tidies workout text for display and never changes the API payload.
+
 Read [`DOC/02-HANDOFF-silverback-site.md`](DOC/02-HANDOFF-silverback-site.md) before changing Track B scope or behavior. The canonical cross-repository documentation lives in the sibling checkout at `../threetwone-pro/docs/silverback/`.
 
 The canonical cross-repository API fixture is `test/fixtures/workout.example.json`. Track A owns that file; this repository consumes it unchanged and tests against its contract version. Amendment 05 requires a `2026-09-09.3` fixture set; Track B supports that nullability now and will replace the current byte-identical `.2` copy when Track A publishes the generated set.

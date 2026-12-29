@@ -5,10 +5,12 @@ interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  ogType?: 'website' | 'article';
 }
 
-const { title, description, canonicalPath = Astro.url.pathname } = Astro.props;
+const { title, description, canonicalPath = Astro.url.pathname, ogType = 'website' } = Astro.props;
 const canonical = new URL(canonicalPath, Astro.site);
+const shareImage = new URL('/share.png', Astro.site);
 const currentPath = Astro.url.pathname;
 ---
 
@@ -21,6 +23,16 @@ const currentPath = Astro.url.pathname;
     <meta name="theme-color" content="#EDEAE1" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#17180F" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="SilverBack Barbell Club" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SilverBack Barbell Club. Strength for Life. Resilience for the Long Run." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,7 +56,7 @@ const currentPath = Astro.url.pathname;
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="/workouts/" aria-current={currentPath.startsWith('/workouts') ? 'page' : undefined}>Workouts</a>
           <a href="/about/" aria-current={currentPath === '/about/' ? 'page' : undefined}>About</a>
-          <a href="/app/" aria-current={currentPath === '/app/' ? 'page' : undefined}>3-2-1 Log</a>
+          <a href="/app/" aria-current={currentPath === '/app/' ? 'page' : undefined}>Pro 321</a>
           {/* Where the club actually trains. Carried over from the WordPress
               nav, which linked it as "Visit Bolt Training". Offsite, so it says
               so — an external link that looks internal is a small dishonesty

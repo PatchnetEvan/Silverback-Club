@@ -1,6 +1,7 @@
 ---
 import type { Workout } from '../lib/workouts';
 import { formatDuration, formatWorkoutDate } from '../lib/workouts';
+import { blockCount, displayFocus, displayName, displayPrescription, mentionsRir, RIR_NOTE } from '../lib/display';
 
 interface Props {
   workout: Workout;
@@ -18,16 +19,16 @@ const duration = formatDuration(workout);
   <p class="eyebrow">
     <time datetime={workout.date} data-workout-date>{formatWorkoutDate(workout.date)}</time>
     <span aria-hidden="true"> · </span>
-    <span data-workout-count>{workout.blocks.length} blocks</span>
+    <span data-workout-count>{blockCount(workout.blocks.length)}</span>
     {duration && <><span aria-hidden="true"> · </span><span data-workout-minutes>{duration}</span></>}
   </p>
-  <Heading data-workout-name>{workout.name}</Heading>
-  {workout.focus && <p class="standfirst" data-workout-focus>{workout.focus}</p>}
+  <Heading data-workout-name>{displayName(workout.name)}</Heading>
+  {workout.focus && <p class="standfirst" data-workout-focus>{displayFocus(workout.focus)}</p>}
   <div class="workout__blocks" data-workout-blocks>
     {workout.blocks.map((block) => (
       <section class="workout-block">
         {block.name && <BlockHeading>{block.name}</BlockHeading>}
-        {block.prescription && <p class="workout-block__prescription">{block.prescription}</p>}
+        {block.prescription && <p class="workout-block__prescription">{displayPrescription(block.prescription)}</p>}
         {block.movements.length > 0 && (
           <ul class="movement-list">
             {block.movements.map((movement) => (
@@ -38,5 +39,6 @@ const duration = formatDuration(workout);
       </section>
     ))}
   </div>
-  <p class="workout__credit">We run these sessions in <a href="/app/">3-2-1 Log</a>.</p>
+  {mentionsRir(workout.blocks) && <p class="workout__note">{RIR_NOTE}</p>}
+  <p class="workout__credit">We run these sessions in <a href="/app/">Pro 321</a>.</p>
 </article>

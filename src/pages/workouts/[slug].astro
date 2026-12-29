@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WorkoutArticle from '../../components/WorkoutArticle.astro';
+import { displayFocus, displayName } from '../../lib/display';
 import { getAllWorkouts, type Workout } from '../../lib/workouts';
 
 export async function getStaticPaths() {
@@ -22,15 +23,16 @@ interface Props {
 }
 
 const { workout, newer, older } = Astro.props;
+const name = displayName(workout.name);
 ---
 
-<BaseLayout title={`${workout.name} | SilverBack Barbell Club`} description={workout.focus ?? `${workout.name}, a SilverBack Barbell Club workout.`} canonicalPath={`/workouts/${workout.slug}/`}>
+<BaseLayout title={`${name} | SilverBack Barbell Club`} description={workout.focus ? displayFocus(workout.focus) : `${name}, a SilverBack Barbell Club workout.`} canonicalPath={`/workouts/${workout.slug}/`} ogType="article">
   <section class="page-section">
     <div class="site-shell">
       <WorkoutArticle workout={workout} />
       <nav class="workout-nav" aria-label="Adjacent workouts">
-        <span>{older && <a href={`/workouts/${older.slug}/`}>← {older.name}</a>}</span>
-        <span>{newer && <a href={`/workouts/${newer.slug}/`}>{newer.name} →</a>}</span>
+        <span>{older && <a href={`/workouts/${older.slug}/`}>← {displayName(older.name)}</a>}</span>
+        <span>{newer && <a href={`/workouts/${newer.slug}/`}>{displayName(newer.name)} →</a>}</span>
       </nav>
     </div>
   </section>

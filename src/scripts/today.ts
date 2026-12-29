@@ -1,3 +1,5 @@
+import { blockCount, displayFocus, displayName, displayPrescription, mentionsRir, RIR_NOTE } from '../lib/display';
+
 interface LiveWorkout {
   slug: string;
   date: string;
@@ -67,16 +69,16 @@ function buildArticle(workout: LiveWorkout): HTMLElement {
   date.dateTime = workout.date;
   date.textContent = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
     .format(new Date(`${workout.date}T00:00:00Z`));
-  eyebrow.append(date, document.createTextNode(' · '), `${workout.blocks.length} blocks`);
+  eyebrow.append(date, document.createTextNode(' · '), blockCount(workout.blocks.length));
   const durationText = duration(workout);
   if (durationText) eyebrow.append(document.createTextNode(' · '), durationText);
 
   const heading = el('h2');
-  heading.textContent = workout.name;
+  heading.textContent = displayName(workout.name);
   article.append(eyebrow, heading);
   if (workout.focus) {
     const focus = el('p', 'standfirst');
-    focus.textContent = workout.focus;
+    focus.textContent = displayFocus(workout.focus);
     article.append(focus);
   }
 
@@ -90,7 +92,7 @@ function buildArticle(workout: LiveWorkout): HTMLElement {
     }
     if (block.prescription) {
       const prescription = el('p', 'workout-block__prescription');
-      prescription.textContent = block.prescription;
+      prescription.textContent = displayPrescription(block.prescription);
       section.append(prescription);
     }
     if (block.movements.length) {
@@ -113,10 +115,16 @@ function buildArticle(workout: LiveWorkout): HTMLElement {
   }
   article.append(blocks);
 
+  if (mentionsRir(workout.blocks)) {
+    const note = el('p', 'workout__note');
+    note.textContent = RIR_NOTE;
+    article.append(note);
+  }
+
   const credit = el('p', 'workout__credit');
   const appLink = el('a');
   appLink.href = '/app/';
-  appLink.textContent = '3-2-1 Log';
+  appLink.textContent = 'Pro 321';
   credit.append('We run these sessions in ', appLink, '.');
   article.append(credit);
   return article;

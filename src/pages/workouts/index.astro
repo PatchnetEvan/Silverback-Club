@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { displayName } from '../../lib/display';
 import { formatDuration, formatWorkoutDate, formatWorkoutMonth, getAllWorkouts, type Workout } from '../../lib/workouts';
 
 const workouts = await getAllWorkouts();
@@ -24,7 +25,7 @@ for (const workout of workouts) {
             {monthWorkouts.map((workout) => (
               <li>
                 <time datetime={workout.date}>{formatWorkoutDate(workout.date)}</time>
-                <a href={`/workouts/${workout.slug}/`}>{workout.name}</a>
+                <a href={`/workouts/${workout.slug}/`}>{displayName(workout.name)}</a>
                 {formatDuration(workout) && <span class="archive-list__minutes">{formatDuration(workout)}</span>}
               </li>
             ))}

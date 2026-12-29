@@ -431,3 +431,50 @@ button[type='submit'] {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.next-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 0;
+}
+
+.next-steps a {
+  padding-block: 0.4rem;
+  font-weight: 600;
+}
+
+.workout__note {
+  max-width: 62ch;
+  margin: 1.5rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.start-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.start-list li {
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.start-list p {
+  margin: 0;
+}
+
+@media (max-width: 48rem) {
+  .start-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.prose p + h2 {
+  margin-top: 2.5rem;
+}
